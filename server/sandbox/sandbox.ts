@@ -11,7 +11,7 @@
  * macOS 下 Seatbelt 无法改写路径，由本模块在命令中把虚拟路径替换为宿主路径，并在输出中反向替换。
  */
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { homedir, platform } from 'node:os';
 import { dirname, join, posix, relative, resolve, sep } from 'node:path';
 
@@ -52,6 +52,42 @@ export interface SandboxOptions {
   readonly backend?: SandboxBackend | 'auto';
   /** 额外禁止读取的宿主路径 */
   readonly denyRead?: readonly string[];
+}
+
+/**
+ * bwrap 的新根是 tmpfs。不能用 `--ro-bind / /` 整体覆盖——那样根变成只读，/workspace 等挂载点建不出来。
+ * 改为逐个只读绑定宿主的顶层目录（符号链接照原样重建）；挂载点的父目录（如 /opt）用 tmpfs，再逐个绑定其子项。
+ */
+export function linuxRootMounts(mountpoints: readonly string[]): string[] {
+  const args: string[] = [];
+  const parents = new Set(mountpoints.map((m) => m.split('/')[1]).filter((x): x is string => Boolean(x) && mountpoints.some((m) => m.split('/').length > 2 && m.split('/')[1] === x)));
+  const mirror = (dir: string, skip: ReadonlySet<string>) => {
+    let names: string[] = [];
+    try {
+      names = readdirSync(dir);
+    } catch {
+      return;
+    }
+    for (const name of names) {
+      const host = dir === '/' ? `/${name}` : `${dir}/${name}`;
+      if (skip.has(host)) continue;
+      try {
+        const st = lstatSync(host);
+        if (st.isSymbolicLink()) args.push('--symlink', readlinkSync(host), host);
+        else args.push('--ro-bind', host, host);
+      } catch {
+        // 读不到的项跳过
+      }
+    }
+  };
+  // 顶层：/proc /dev /tmp 由后续参数单独提供；挂载点本身与它们的父目录不直接绑定
+  const skipTop = new Set(['/proc', '/dev', '/tmp', ...mountpoints.filter((m) => m.split('/').length === 2), ...[...parents].map((p) => `/${p}`)]);
+  mirror('/', skipTop);
+  for (const p of parents) {
+    args.push('--tmpfs', `/${p}`);
+    mirror(`/${p}`, new Set(mountpoints));
+  }
+  return args;
 }
 
 let detected: SandboxBackend | undefined;
@@ -225,7 +261,7 @@ export class Workspace {
       const vcwd = posix.normalize(this.cwd);
       file = 'bwrap';
       args = [
-        '--ro-bind', '/', '/',
+        ...linuxRootMounts([VIRTUAL_WORKSPACE, VIRTUAL_SKILLS]),
         '--dev', '/dev',
         '--proc', '/proc',
         '--tmpfs', '/tmp',

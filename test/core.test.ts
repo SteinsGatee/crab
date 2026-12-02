@@ -285,3 +285,14 @@ test('Anthropic 滚动缓存断点：加在最后一条消息的最后一个可�
   const str = withCacheBreakpoint([{ role: 'user', content: 'hi' }]) as any[];
   assert.deepEqual(str[0].content, [{ type: 'text', text: 'hi', cache_control: { type: 'ephemeral' } }]);
 });
+
+test('Linux 沙箱根目录：逐项只读绑定，挂载点与其父目录不整体只读（否则 /workspace 建不出来）', async () => {
+  const { linuxRootMounts } = await import('../server/sandbox/sandbox.ts');
+  const args = linuxRootMounts(['/workspace', '/opt/skills']);
+  const pairs = args.join(' ');
+  assert.ok(!pairs.includes('--ro-bind / /'));
+  assert.ok(!/--ro-bind \/(proc|dev|tmp) /.test(pairs));
+  assert.ok(!pairs.includes('--ro-bind /workspace'));
+  if (args.includes('--tmpfs')) assert.ok(!pairs.includes('--ro-bind /opt /opt'));
+  assert.ok(args.includes('--tmpfs') && args[args.indexOf('--tmpfs') + 1] === '/opt');
+});
