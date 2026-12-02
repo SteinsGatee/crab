@@ -1,0 +1,253 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@source '../../node_modules/streamdown/dist/*.js';
+@source '../../node_modules/@streamdown/math/dist/*.js';
+
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *, [data-crab-colors='dark'], [data-crab-colors='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme='light']), :root:not([data-theme='light']) *) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-bg-canvas: var(--bg-canvas);
+  --color-bg-sidebar: var(--bg-sidebar);
+  --color-bg-card: var(--bg-card);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-hover: var(--bg-hover);
+  --color-bg-active: var(--bg-active);
+  --color-bg-code: var(--bg-code);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-disabled: var(--text-disabled);
+  --color-text-on-accent: var(--text-on-accent);
+
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-active: var(--accent-active);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-accent-border: var(--accent-border);
+
+  --color-status-ok: var(--status-ok);
+  --color-status-ok-soft: var(--status-ok-soft);
+  --color-status-ok-border: var(--status-ok-border);
+
+  --color-status-warn: var(--status-warn);
+  --color-status-warn-soft: var(--status-warn-soft);
+  --color-status-warn-border: var(--status-warn-border);
+
+  --color-status-err: var(--status-err);
+  --color-status-err-soft: var(--status-err-soft);
+  --color-status-err-border: var(--status-err-border);
+
+  --color-status-info: var(--status-info);
+  --color-status-info-soft: var(--status-info-soft);
+  --color-status-info-border: var(--status-info-border);
+
+  --color-source-git: var(--source-git);
+  --color-source-ai: var(--source-ai);
+  --color-source-shell: var(--source-shell);
+  --color-source-browser: var(--source-browser);
+  --color-source-note: var(--source-note);
+  --color-source-doc: var(--source-doc);
+  --color-team-member: var(--team-member);
+  --color-overlay: var(--overlay);
+
+  --shadow-1: var(--shadow-1);
+  --shadow-2: var(--shadow-2);
+  --shadow-3: var(--shadow-3);
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border-subtle);
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0;
+    height: 100%;
+  }
+
+  body {
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font: 13.5px/1.5 var(--font-sans);
+    font-feature-settings: 'liga' 1, 'calt' 1;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  a {
+    color: var(--accent-text);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+}
+
+@layer components {
+  .app-drag {
+    -webkit-app-region: drag;
+  }
+
+  .app-no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  /* 九级排印字阶工具类（对齐画板 02） */
+  .type-display-greeting {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+    font-weight: 500;
+  }
+
+  .type-page-title {
+    font-size: 22px;
+    line-height: 1.32;
+    letter-spacing: -0.3px;
+    font-weight: 550;
+  }
+
+  .type-section-title {
+    font-size: 16px;
+    line-height: 1.4;
+    letter-spacing: -0.1px;
+    font-weight: 550;
+  }
+
+  .type-card-title {
+    font-size: 14px;
+    line-height: 1.42;
+    font-weight: 550;
+  }
+
+  .type-prose {
+    font-size: 14.5px;
+    line-height: 1.68;
+    letter-spacing: 0.1px;
+  }
+
+  .type-ui-body {
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .type-ui-caption {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .type-code-stream {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+  .type-micro-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.3;
+    letter-spacing: 0.2px;
+    font-weight: 700;
+  }
+
+  /* Markdown 长文阅读容器基线（不覆盖 Streamdown 内部表格与列表原子类） */
+  .md {
+    word-break: break-word;
+    font-size: 14.5px;
+    line-height: 1.68;
+    letter-spacing: 0.1px;
+    color: var(--text-primary);
+  }
+
+  .md :not(pre) > code {
+    font: 12.5px/1.4 var(--font-mono);
+    background: var(--bg-code);
+    padding: 1px 5px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-subtle);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.16s ease;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.18s ease;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, var(--bg-hover), var(--bg-active), var(--bg-hover));
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}

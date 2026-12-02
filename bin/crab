@@ -1,0 +1,4 @@
+#!/bin/sh
+# crab 启动器：直接以 Node 24 原生 TS 运行，无需构建
+DIR="$(cd "$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")" && pwd)"
+exec node "$DIR/../server/cli/main.ts" "$@"

@@ -1,0 +1,38 @@
+{
+  "name": "crab-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "个人工作 Agent：Agent harness、专家团、工作记忆与周报、评测闭环、本机沙箱，全部 CLI 化与插件化",
+  "type": "module",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.34.2",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=10"
+  },
+  "bin": {
+    "crab": "bin/crab"
+  },
+  "scripts": {
+    "crab": "node server/cli/main.ts",
+    "dev": "node --watch server/cli/main.ts serve --open",
+    "dev:server": "node --watch server/cli/main.ts serve",
+    "dev:web": "pnpm --filter @crab/web dev",
+    "build": "pnpm --filter @crab/web build",
+    "build:web": "pnpm --filter @crab/web build",
+    "start": "node server/cli/main.ts serve",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit && pnpm --filter @crab/web typecheck",
+    "lint:web": "pnpm --filter @crab/web lint"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@grpc/grpc-js": "1.14.7",
+    "@larksuiteoapi/node-sdk": "^1.77.0",
+    "protobufjs": "6.11.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^7.0.2"
+  }
+}
