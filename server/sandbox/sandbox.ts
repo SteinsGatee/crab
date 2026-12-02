@@ -54,13 +54,21 @@ export interface SandboxOptions {
   readonly denyRead?: readonly string[];
 }
 
+let detected: SandboxBackend | undefined;
+
+/**
+ * 探测可用的隔离后端。Linux 上只检查 bwrap 是否存在不够：例如 Ubuntu 24.04 默认用 AppArmor 限制非特权用户命名空间，
+ * bwrap 装了也跑不起来。所以用与实际执行相同的关键参数试运行一次，失败则视为不可用（结果缓存）。
+ */
 export function detectBackend(): SandboxBackend {
-  if (platform() === 'darwin' && existsSync('/usr/bin/sandbox-exec')) return 'seatbelt';
-  if (platform() === 'linux') {
-    const r = spawnSync('bwrap', ['--version'], { stdio: 'ignore' });
-    if (r.status === 0) return 'bwrap';
+  if (detected) return detected;
+  detected = 'none';
+  if (platform() === 'darwin' && existsSync('/usr/bin/sandbox-exec')) detected = 'seatbelt';
+  else if (platform() === 'linux') {
+    const probe = spawnSync('bwrap', ['--ro-bind', '/', '/', '--dev', '/dev', '--proc', '/proc', '--unshare-net', '--die-with-parent', '/bin/true'], { stdio: 'ignore', timeout: 5000 });
+    if (probe.status === 0) detected = 'bwrap';
   }
-  return 'none';
+  return detected;
 }
 
 function sbpl(s: string): string {
