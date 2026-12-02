@@ -7,8 +7,11 @@ mkdir -p "$HOME/.crab/logs"
 TOKEN_FILE="$HOME/.crab/codespace-token"
 [ -s "$TOKEN_FILE" ] || (head -c 18 /dev/urandom | base64 | tr -d '/+=' > "$TOKEN_FILE"; chmod 600 "$TOKEN_FILE")
 TOKEN="$(cat "$TOKEN_FILE")"
-pkill -f "server/cli/main.ts serve" 2>/dev/null || true
+# 只停掉本脚本上次启动的那个进程（按 pid 文件），不碰其他 Crab 进程
+PID_FILE="$HOME/.crab/codespace-server.pid"
+if [ -s "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then kill "$(cat "$PID_FILE")" 2>/dev/null || true; sleep 1; fi
 nohup node server/cli/main.ts serve --port "$CRAB_PORT" --token "$TOKEN" > "$HOME/.crab/logs/server.log" 2>&1 &
+echo $! > "$PID_FILE"
 URL="https://${CODESPACE_NAME}-${CRAB_PORT}.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}/#token=${TOKEN}"
 echo "$URL" > "$HOME/crab-url.txt"
 echo
