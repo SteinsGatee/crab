@@ -233,7 +233,7 @@ test('沙箱进程：可写工作区、禁止写宿主与读敏感目录（macOS
   const sb = new LocalSandbox({ root, skillsDir: join(root, 'skills'), mode: 'workspace-write', network: false });
   const ws = sb.workspace('t2');
   const ok = await ws.exec('echo hi > /workspace/x.txt && cat /workspace/x.txt && cd /workspace && mkdir -p sub && cd sub');
-  assert.equal(ok.exitCode, 0);
+  assert.equal(ok.exitCode, 0, `沙箱执行失败（${ok.backend}）：${ok.stderr || ok.stdout}`);
   assert.match(ok.stdout, /hi/);
   assert.equal(ws.currentDir, '/workspace/sub');
   const outside = await ws.exec(`touch ${join(tmpdir(), '..', 'crab-should-not-exist')}`);
