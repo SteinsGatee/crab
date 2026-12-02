@@ -269,6 +269,8 @@ export class Workspace {
         '--ro-bind', this.sandbox.skillsDir, VIRTUAL_SKILLS,
         '--bind', this.tmpDir, '/tmp',
         ...(network ? [] : ['--unshare-net']),
+        // 挂载点都建好后把 tmpfs 根改为只读：工作区以外的写入明确失败（与 macOS 行为一致），而不是悄悄写进临时根
+        '--remount-ro', '/',
         '--die-with-parent',
         '--new-session',
         '--chdir', vcwd,

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -236,8 +236,10 @@ test('沙箱进程：可写工作区、禁止写宿主与读敏感目录（macOS
   assert.equal(ok.exitCode, 0, `沙箱执行失败（${ok.backend}）：${ok.stderr || ok.stdout}`);
   assert.match(ok.stdout, /hi/);
   assert.equal(ws.currentDir, '/workspace/sub');
-  const outside = await ws.exec(`touch ${join(tmpdir(), '..', 'crab-should-not-exist')}`);
-  assert.notEqual(outside.exitCode, 0);
+  const outsidePath = join(tmpdir(), '..', 'crab-should-not-exist');
+  const outside = await ws.exec(`touch ${outsidePath}`);
+  assert.notEqual(outside.exitCode, 0, '工作区以外的写入应当失败');
+  assert.ok(!existsSync(outsidePath), '宿主上不应出现该文件');
   const timeout = await ws.exec('sleep 5', { timeoutMs: 300 });
   assert.equal(timeout.timedOut, true);
 });
