@@ -5,7 +5,11 @@ import type { MainInfo, Member, ModelInfo, NavId, Notice, ServerWorkEvent, Theme
 
 /** v0.4：你只面对一个 Crab。四个入口：对话、工作、来源、设置 */
 export const NAV_ITEMS: { id: NavId; path: string; label: string; icon: string }[] = [
-  { id: 'main', path: '/', label: '对话', icon: 'chat' },
+  { id: 'workbench', path: '/', label: '工作台', icon: 'workbench' },
+  { id: 'memory', path: '/memory', label: '记忆', icon: 'memory' },
+  { id: 'skills', path: '/skills', label: '技能', icon: 'layers' },
+  { id: 'improve', path: '/improve', label: '改进', icon: 'trend' },
+  { id: 'main', path: '/chat', label: '对话', icon: 'chat' },
   { id: 'work', path: '/work', label: '工作', icon: 'bolt' },
   { id: 'team', path: '/team', label: '团队', icon: 'team' },
   { id: 'sources', path: '/sources', label: '来源', icon: 'plug' },

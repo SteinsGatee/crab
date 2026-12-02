@@ -24,6 +24,8 @@ import { setAuthToken } from '@/lib/api';
 import { DEMO } from '@/lib/demo';
 import { cn } from '@/lib/cn';
 import { NAV_ITEMS, STAGE_LABEL, useAppStore } from '@/store/use-app-store';
+import { useTaskStore } from '@/store/use-task-store';
+import { PHASE_LABEL, STATUS_LABEL } from '@/lib/task-types';
 
 function ViewFallback() {
   return (
@@ -103,6 +105,14 @@ export function AppShell() {
   const refreshMembers = useAppStore((s) => s.refreshMembers);
 
   const [mobileOpen, setMobileOpen] = useState(false);
+  const tasks = useTaskStore((s) => s.tasks);
+  const refreshTasks = useTaskStore((s) => s.refresh);
+  const connectTasks = useTaskStore((s) => s.connect);
+  useEffect(() => {
+    if (!hasToken) return;
+    void refreshTasks();
+    return connectTasks();
+  }, [hasToken, refreshTasks, connectTasks]);
 
   const slotState = useTopbarSlotState();
   const slotContextValue = useMemo(
@@ -155,12 +165,13 @@ export function AppShell() {
   const readyModels = models.filter((m) => m.ready);
   const workMatch = /^\/work\/([^/?#]+)/.exec(location.pathname);
   const activeWorkId = workMatch?.[1] ?? '';
+  const activeTaskId = /^\/t\/([^/?#]+)/.exec(location.pathname)?.[1] ?? '';
   const isActive = (path: string) => (path === '/' ? location.pathname === '/' : location.pathname === path || location.pathname.startsWith(`${path}/`));
   const matchedNav = NAV_ITEMS.find((item) => isActive(item.path));
   const attentionCount = (main?.attention.works.length ?? 0) + (main?.attention.suggestions.length ?? 0);
   const displayTitle = !hasToken
     ? 'Crab'
-    : (slotState.overrideTitle ?? matchedNav?.label ?? (activeWorkId ? '工作' : '对话'));
+    : (slotState.overrideTitle ?? matchedNav?.label ?? (activeWorkId ? '工作' : activeTaskId ? '任务' : '工作台'));
 
   const themeIcon =
     theme === 'dark' ? 'moon' : theme === 'light' ? 'sun' : 'monitor';
@@ -198,19 +209,40 @@ export function AppShell() {
             {NAV_ITEMS.map((item) => (
               <NavItemButton
                 key={item.id}
-                active={isActive(item.path) || (item.id === 'work' && Boolean(activeWorkId))}
+                active={isActive(item.path) || (item.id === 'work' && Boolean(activeWorkId)) || (item.id === 'workbench' && Boolean(activeTaskId))}
                 icon={<Icon name={item.icon} size={17} />}
                 onClick={() => handleNav(item.path)}
               >
                 <span className="flex-1">{item.label}</span>
                 {item.id === 'main' && attentionCount > 0 && <Badge tone="warn">{attentionCount}</Badge>}
                 {item.id === 'work' && works.some((w) => w.stage === 'working') && <Spinner />}
+                {item.id === 'workbench' && tasks.some((t) => t.status === 'running' || t.status === 'queued') && <Spinner />}
               </NavItemButton>
             ))}
           </nav>
 
           <div className="px-4 pt-4 pb-1 text-[11px] font-semibold tracking-wider text-text-muted uppercase">
-            进行中的工作
+            最近任务
+          </div>
+          <div className="max-h-[42%] shrink-0 overflow-y-auto px-2.5 pb-2">
+            {tasks.length === 0 ? (
+              <div className="px-2.5 py-2 text-[12px] leading-relaxed text-text-muted">还没有。在工作台交给 Crab 一件事。</div>
+            ) : (
+              <div className="flex flex-col gap-0.5">
+                {tasks.slice(0, 30).map((t) => (
+                  <SessionItemButton
+                    key={t.id}
+                    active={t.id === activeTaskId}
+                    titleText={t.title}
+                    metaText={t.status === 'running' || t.status === 'queued' ? PHASE_LABEL[t.phase] : STATUS_LABEL[t.status]}
+                    onClick={() => handleNav(`/t/${t.id}`)}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+          <div className="px-4 pt-2 pb-1 text-[11px] font-semibold tracking-wider text-text-muted uppercase">
+            后台工作
           </div>
           <div className="flex-1 overflow-y-auto px-2.5 pb-2">
             {works.length === 0 ? (

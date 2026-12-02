@@ -4,6 +4,7 @@ title: 周报
 description: 基于工作记忆自动撰写周报。用户提到“周报 / 本周总结 / 这周做了什么并整理成文”时使用。
 icon: report
 category: 工作复盘
+triggers: [周报, 本周总结, 这周做了什么, 周总结]
 args:
   - name: period
     label: 周期

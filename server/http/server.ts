@@ -52,6 +52,19 @@ function safeDecode(raw: string): string | null {
   }
 }
 
+/**
+ * 额外允许的 Host（默认只有本机）：
+ * - CRAB_ALLOWED_HOSTS：逗号分隔，显式开启；
+ * - GitHub Codespaces：只放行当前 codespace 自己的转发域名 <codespace>-<port>.<转发域>（转发端口默认私有，需要 codespace 所有者登录）。
+ */
+function extraHosts(): string[] {
+  const list = (process.env.CRAB_ALLOWED_HOSTS ?? '').split(',').map((h) => h.trim().toLowerCase()).filter(Boolean);
+  const name = process.env.CODESPACE_NAME;
+  const domain = process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN;
+  if (process.env.CODESPACES === 'true' && name && domain) list.push(`${name}-${process.env.CRAB_PORT ?? '3780'}.${domain}`.toLowerCase());
+  return list;
+}
+
 export interface ServeOptions {
   readonly port: number;
   readonly host?: string;
@@ -77,7 +90,7 @@ export async function startServer(kernel: Kernel, opts: ServeOptions): Promise<{
     try {
       const url = new URL(req.url ?? '/', 'http://localhost');
       const hostHeader = (req.headers.host ?? '').replace(/:\d+$/, '');
-      if (!['127.0.0.1', 'localhost', '[::1]'].includes(hostHeader)) {
+      if (!['127.0.0.1', 'localhost', '[::1]'].includes(hostHeader) && !extraHosts().includes(hostHeader.toLowerCase())) {
         res.writeHead(403).end('forbidden host');
         return;
       }

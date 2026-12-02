@@ -4,7 +4,9 @@
 
 三个主要参考：记忆模型 [memorybread](https://github.com/xiaoyao5137/memorybread)、Agent 团队 [multica](https://github.com/multica-ai/multica)、super agent [dsh-superagent](https://github.com/deepseek-ai/dsh-superagent-prototype)。设计迭代与技术方案见 [docs/](docs/README.md)。
 
-**在线演示：https://steinsgatee.github.io/crab/** （浏览器内模拟后端、数据为虚构；发一条消息即可体验完整流程：Crab 派工 → 成员执行 → 交接审查 → 待你验收）
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/SteinsGatee/crab?quickstart=1)
+
+**直接运行**：点上面的按钮，在 GitHub Codespaces 里一键启动（自动安装、构建、后台运行），配置一个模型密钥后打开工作台即可真实执行任务；说明见 [.devcontainer/README.md](.devcontainer/README.md)。也可以在本机运行（见下方「快速开始」）。
 
 > 开发中。网页端先行，桌面版随后。
 
@@ -17,6 +19,8 @@
 ./bin/crab memory collect                      # 采集工作记忆
 ./bin/crab web                                 # 启动网页端（浏览器自动打开）
 
+./bin/crab task run "把这份明细做成季度复盘报告" --file sales.csv   # 工作台任务：大纲 → 沙箱执行 → 检查 → 交付 → 复盘
+./bin/crab facts / skill versions / rsi           # 长期记忆、技能版本、改进指标
 ./bin/crab ask "根据这周的工作记忆写周报，写完请审查员核对证据"   # 和 Crab 说话
 ./bin/crab work                                # 后台工作（需要你的排在前面）
 ./bin/crab work accept <id>                    # 验收；reply / return / stop / retry
@@ -26,7 +30,7 @@
 CRAB_MOCK_MODEL=1 ./bin/crab web               # 无 API Key 时用离线 mock 模型体验界面
 
 pnpm install   # 依赖：Claude SDK、飞书 SDK 等
-pnpm test      # 29 条 node:test 用例
+pnpm test      # node:test 用例（含用脚本化模型跑完整任务闭环）
 ./node_modules/.bin/tsc --noEmit   # 类型检查
 ```
 

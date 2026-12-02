@@ -1,0 +1,689 @@
+{
+  "task": {
+    "id": "t_261202_d6270f",
+    "title": "假设检验学习笔记",
+    "input": "把附件这份讲义整理成学习笔记，出 10 道自测题（答案和解析放最后），再给一个两周的复习计划。",
+    "status": "stopped",
+    "phase": "execute",
+    "complexity": "complex",
+    "kind": "task",
+    "checks": [],
+    "artifacts": [],
+    "memories": [],
+    "inputs": [
+      "inputs/lecture-hypothesis-testing.md"
+    ],
+    "metrics": {
+      "durationMs": 69217,
+      "firstPass": false,
+      "repairRounds": 0,
+      "planRevisions": 0,
+      "toolCalls": 5,
+      "toolErrors": 0,
+      "interventions": 0,
+      "repeatCorrections": 0,
+      "memoriesUsed": 0,
+      "inputTokens": 21458,
+      "outputTokens": 319
+    },
+    "createdAt": 1796203306747,
+    "updatedAt": 1796203375969,
+    "sessionId": "20261202-bcd9916d",
+    "skill": "study-notes",
+    "skillVersion": 1,
+    "skillWhy": "触发词：笔记、学习、复习、讲义、自测；描述相近：讲义 整理 理成 学习",
+    "outline": {
+      "version": 1,
+      "goal": "将讲义整理成给学习者使用的结构化学习笔记，包含10道自测题、置于最后的答案解析和两周复习计划。",
+      "constraints": [
+        "必须完整读取并基于输入文件 /workspace/inputs/lecture-hypothesis-testing.md 整理，不遗漏讲义核心内容。",
+        "交付物必须输出到 /workspace/artifacts，主要格式为 Markdown。",
+        "学习笔记需包含清晰的知识结构、核心概念、要点解释、易错点或常见误解。",
+        "必须出 10 道自测题，题目应覆盖讲义主要知识点，题型可混合概念、判断、简答或应用。",
+        "自测题的答案和解析必须统一放在文档最后。",
+        "必须提供一个两周复习计划，能指导学习者按天或按阶段复习。",
+        "内容应以讲义为依据；如加入讲义外补充，必须明确标注为补充。",
+        "无相关记忆约定需要落实。"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "title": "识别目标",
+          "detail": "确认任务产出为一份面向学习者的假设检验学习笔记，需同时满足笔记、自测题、答案解析和两周复习计划四类需求。",
+          "check": "明确最终只需交付 Markdown 学习笔记，并记录必须包含的三项内容：10题、答案解析在最后、两周复习计划。",
+          "status": "done",
+          "note": "确认最终交付一份 Markdown 学习笔记，必须包含：10 道自测题、文档最后的答案与解析、两周复习计划。"
+        },
+        {
+          "id": "s2",
+          "title": "读取讲义",
+          "detail": "完整阅读 /workspace/inputs/lecture-hypothesis-testing.md，提取主题、章节结构、核心概念、例子、误区和课堂强调点。",
+          "check": "已列出讲义的主要知识点清单，如原假设、p 值、显著性水平、一类/二类错误等。",
+          "status": "done",
+          "note": "已完整阅读 36 行讲义；主要知识点：假设检验反证法、H0/H1、p 值、α/β 与 power、检验步骤、t 检验类型与前提、培训前后配对 t 例子、多重比较/效应量/p-hacking 等常见坑。"
+        },
+        {
+          "id": "s3",
+          "title": "搭建结构",
+          "detail": "按学习笔记格式组织内容：先给知识地图，再分节解释概念，采用“是什么—为什么—怎么用/例子”的方式展开。",
+          "check": "笔记草稿包含知识地图、核心概念解释、流程方法和易错点等可见章节。",
+          "status": "pending"
+        },
+        {
+          "id": "s4",
+          "title": "编写自测",
+          "detail": "围绕讲义主要知识点设计 10 道自测题，控制难度由概念理解到应用判断递进，题目部分只放题干，不提前暴露答案。",
+          "check": "自测题章节中能数出 10 道题，且题目覆盖多个主题。",
+          "status": "pending"
+        },
+        {
+          "id": "s5",
+          "title": "安排复习",
+          "detail": "设计两周复习计划，结合第1天、第3天、第7天、第14天等间隔重复节点，说明每次复习任务和方式。",
+          "check": "复习计划覆盖两周，并包含至少4个明确复习节点或阶段。",
+          "status": "pending"
+        },
+        {
+          "id": "s6",
+          "title": "放置答案",
+          "detail": "在文档最后设置“答案与解析”章节，逐题给出答案和简要解析，并指回对应知识点。",
+          "check": "文档最后一个主要章节为答案与解析，且包含 10 条答案解析。",
+          "status": "pending"
+        },
+        {
+          "id": "s7",
+          "title": "自查交付",
+          "detail": "检查内容是否忠实讲义、结构是否完整、题数是否准确、答案解析是否在最后，然后保存到 /workspace/artifacts。",
+          "check": "artifacts 目录下存在符合命名习惯的 Markdown 文件，且通过自动检查。",
+          "status": "pending"
+        }
+      ],
+      "deliverables": [
+        {
+          "name": "学习笔记 Markdown",
+          "pattern": "*.md"
+        }
+      ],
+      "reason": "初版大纲"
+    },
+    "planChecks": [
+      {
+        "type": "artifact",
+        "pattern": "*.md",
+        "min": 1,
+        "label": "至少生成一份 Markdown 学习笔记"
+      },
+      {
+        "type": "markdown",
+        "pattern": "*.md",
+        "min_headings": 5,
+        "label": "Markdown 文档应包含多个清晰章节"
+      },
+      {
+        "type": "filename",
+        "pattern": "*.md",
+        "regex": "学习笔记\\.md$",
+        "label": "文件名应体现学习笔记命名"
+      },
+      {
+        "type": "contains",
+        "pattern": "*.md",
+        "regex": "假设检验",
+        "label": "笔记应围绕假设检验主题"
+      },
+      {
+        "type": "contains",
+        "pattern": "*.md",
+        "regex": "p\\s*值|p-value",
+        "label": "应覆盖 p 值概念"
+      },
+      {
+        "type": "contains",
+        "pattern": "*.md",
+        "regex": "原假设|H0|H_0",
+        "label": "应覆盖原假设概念"
+      },
+      {
+        "type": "contains",
+        "pattern": "*.md",
+        "regex": "易错|误解|常见错误",
+        "label": "应包含易错点或常见误解"
+      },
+      {
+        "type": "contains",
+        "pattern": "*.md",
+        "regex": "自测题",
+        "label": "应包含自测题章节"
+      },
+      {
+        "type": "contains",
+        "pattern": "*.md",
+        "regex": "两周|14\\s*天|第\\s*14\\s*天",
+        "label": "应包含两周复习计划"
+      },
+      {
+        "type": "contains",
+        "pattern": "*.md",
+        "regex": "答案与解析|参考答案",
+        "label": "应包含答案与解析章节"
+      },
+      {
+        "type": "command",
+        "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re, sys\nfiles=list(Path('/workspace/artifacts').glob('*.md'))\nif not files:\n    print('未找到 Markdown 文件')\n    sys.exit(1)\np=files[0]\ntext=p.read_text(encoding='utf-8')\n# 检查最后一个主要标题是否为答案解析\nheads=list(re.finditer(r'(?m)^#{1,3}\\s*(.+?)\\s*$', text))\nif not heads:\n    print('未找到标题')\n    sys.exit(1)\nlast=heads[-1].group(1)\nif not re.search(r'答案|解析|参考答案', last):\n    print('答案和解析未放在文档最后一个主要章节，最后标题为：'+last)\n    sys.exit(1)\n# 分离自测题与答案区\nans_start=heads[-1].start()\nbefore=text[:ans_start]\nafter=text[ans_start:]\nquiz_match=re.search(r'(?m)^#{1,3}\\s*.*自测题.*$', before)\nif not quiz_match:\n    print('未找到自测题章节')\n    sys.exit(1)\nquiz=before[quiz_match.end():]\nqnums=re.findall(r'(?m)^\\s*(?:[-*]\\s*)?(?:题\\s*)?(\\d{1,2})[\\.、）\\)]\\s+', quiz)\nqnums=[int(x) for x in qnums if 1 <= int(x) <= 10]\nif len(qnums) != 10 or sorted(set(qnums)) != list(range(1,11)):\n    print(f'自测题应为1-10共10道，当前识别为：{qnums}')\n    sys.exit(1)\nanums=re.findall(r'(?m)^\\s*(?:[-*]\\s*)?(?:题\\s*)?(\\d{1,2})[\\.、）\\)]\\s+', after)\nanums=[int(x) for x in anums if 1 <= int(x) <= 10]\nif len(set(anums)) < 10:\n    print(f'答案解析应覆盖10题，当前识别到答案编号：{anums}')\n    sys.exit(1)\nprint('自测题数量、答案覆盖和答案位置检查通过')\nPY",
+        "label": "应有10道自测题，答案解析覆盖10题且位于最后"
+      }
+    ],
+    "error": {
+      "phase": "execute",
+      "message": "已叫停"
+    }
+  },
+  "events": [
+    {
+      "seq": 231,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203306751,
+      "type": "status",
+      "data": {
+        "status": "queued",
+        "input": "把附件这份讲义整理成学习笔记，出 10 道自测题（答案和解析放最后），再给一个两周的复习计划。",
+        "inputs": [
+          "inputs/lecture-hypothesis-testing.md"
+        ]
+      }
+    },
+    {
+      "seq": 232,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203306752,
+      "type": "status",
+      "data": {
+        "status": "running"
+      }
+    },
+    {
+      "seq": 233,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203306752,
+      "type": "phase",
+      "data": {
+        "phase": "triage"
+      }
+    },
+    {
+      "seq": 234,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203308865,
+      "type": "triage",
+      "data": {
+        "kind": "task",
+        "complexity": "complex",
+        "project": null,
+        "reason": "用户要求基于附件讲义产出学习笔记、自测题和两周复习计划，属于需要处理输入文件并生成多部分文档的复杂任务。",
+        "heuristic": "complex",
+        "byModel": true
+      }
+    },
+    {
+      "seq": 235,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203308867,
+      "type": "phase",
+      "data": {
+        "phase": "skill"
+      }
+    },
+    {
+      "seq": 236,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203308906,
+      "type": "skill",
+      "data": {
+        "candidates": [
+          {
+            "name": "study-notes",
+            "score": 1.1276466165413532,
+            "why": "触发词：笔记、学习、复习、讲义、自测；描述相近：讲义 整理 理成 学习",
+            "missing": []
+          },
+          {
+            "name": "weekly-report",
+            "score": 0.0889064039408867,
+            "why": "描述相近：整理 理成",
+            "missing": []
+          },
+          {
+            "name": "data-report",
+            "score": 0.06266666666666666,
+            "why": "描述相近：整理 理成；历史 1/1 成功",
+            "missing": []
+          }
+        ],
+        "picked": "study-notes",
+        "version": 1,
+        "why": "触发词：笔记、学习、复习、讲义、自测；描述相近：讲义 整理 理成 学习"
+      }
+    },
+    {
+      "seq": 237,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203308906,
+      "type": "phase",
+      "data": {
+        "phase": "recall"
+      }
+    },
+    {
+      "seq": 238,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203308907,
+      "type": "memory",
+      "data": {
+        "hits": [],
+        "total": 0
+      }
+    },
+    {
+      "seq": 239,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203308907,
+      "type": "phase",
+      "data": {
+        "phase": "plan"
+      }
+    },
+    {
+      "seq": 243,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203349909,
+      "type": "plan",
+      "data": {
+        "outline": {
+          "version": 1,
+          "goal": "将讲义整理成给学习者使用的结构化学习笔记，包含10道自测题、置于最后的答案解析和两周复习计划。",
+          "constraints": [
+            "必须完整读取并基于输入文件 /workspace/inputs/lecture-hypothesis-testing.md 整理，不遗漏讲义核心内容。",
+            "交付物必须输出到 /workspace/artifacts，主要格式为 Markdown。",
+            "学习笔记需包含清晰的知识结构、核心概念、要点解释、易错点或常见误解。",
+            "必须出 10 道自测题，题目应覆盖讲义主要知识点，题型可混合概念、判断、简答或应用。",
+            "自测题的答案和解析必须统一放在文档最后。",
+            "必须提供一个两周复习计划，能指导学习者按天或按阶段复习。",
+            "内容应以讲义为依据；如加入讲义外补充，必须明确标注为补充。",
+            "无相关记忆约定需要落实。"
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "title": "识别目标",
+              "detail": "确认任务产出为一份面向学习者的假设检验学习笔记，需同时满足笔记、自测题、答案解析和两周复习计划四类需求。",
+              "check": "明确最终只需交付 Markdown 学习笔记，并记录必须包含的三项内容：10题、答案解析在最后、两周复习计划。",
+              "status": "pending"
+            },
+            {
+              "id": "s2",
+              "title": "读取讲义",
+              "detail": "完整阅读 /workspace/inputs/lecture-hypothesis-testing.md，提取主题、章节结构、核心概念、例子、误区和课堂强调点。",
+              "check": "已列出讲义的主要知识点清单，如原假设、p 值、显著性水平、一类/二类错误等。",
+              "status": "pending"
+            },
+            {
+              "id": "s3",
+              "title": "搭建结构",
+              "detail": "按学习笔记格式组织内容：先给知识地图，再分节解释概念，采用“是什么—为什么—怎么用/例子”的方式展开。",
+              "check": "笔记草稿包含知识地图、核心概念解释、流程方法和易错点等可见章节。",
+              "status": "pending"
+            },
+            {
+              "id": "s4",
+              "title": "编写自测",
+              "detail": "围绕讲义主要知识点设计 10 道自测题，控制难度由概念理解到应用判断递进，题目部分只放题干，不提前暴露答案。",
+              "check": "自测题章节中能数出 10 道题，且题目覆盖多个主题。",
+              "status": "pending"
+            },
+            {
+              "id": "s5",
+              "title": "安排复习",
+              "detail": "设计两周复习计划，结合第1天、第3天、第7天、第14天等间隔重复节点，说明每次复习任务和方式。",
+              "check": "复习计划覆盖两周，并包含至少4个明确复习节点或阶段。",
+              "status": "pending"
+            },
+            {
+              "id": "s6",
+              "title": "放置答案",
+              "detail": "在文档最后设置“答案与解析”章节，逐题给出答案和简要解析，并指回对应知识点。",
+              "check": "文档最后一个主要章节为答案与解析，且包含 10 条答案解析。",
+              "status": "pending"
+            },
+            {
+              "id": "s7",
+              "title": "自查交付",
+              "detail": "检查内容是否忠实讲义、结构是否完整、题数是否准确、答案解析是否在最后，然后保存到 /workspace/artifacts。",
+              "check": "artifacts 目录下存在符合命名习惯的 Markdown 文件，且通过自动检查。",
+              "status": "pending"
+            }
+          ],
+          "deliverables": [
+            {
+              "name": "学习笔记 Markdown",
+              "pattern": "*.md"
+            }
+          ],
+          "reason": "初版大纲"
+        },
+        "checks": [
+          {
+            "type": "artifact",
+            "pattern": "*.md",
+            "min": 1,
+            "label": "至少生成一份 Markdown 学习笔记"
+          },
+          {
+            "type": "markdown",
+            "pattern": "*.md",
+            "min_headings": 5,
+            "label": "Markdown 文档应包含多个清晰章节"
+          },
+          {
+            "type": "filename",
+            "pattern": "*.md",
+            "regex": "学习笔记\\.md$",
+            "label": "文件名应体现学习笔记命名"
+          },
+          {
+            "type": "contains",
+            "pattern": "*.md",
+            "regex": "假设检验",
+            "label": "笔记应围绕假设检验主题"
+          },
+          {
+            "type": "contains",
+            "pattern": "*.md",
+            "regex": "p\\s*值|p-value",
+            "label": "应覆盖 p 值概念"
+          },
+          {
+            "type": "contains",
+            "pattern": "*.md",
+            "regex": "原假设|H0|H_0",
+            "label": "应覆盖原假设概念"
+          },
+          {
+            "type": "contains",
+            "pattern": "*.md",
+            "regex": "易错|误解|常见错误",
+            "label": "应包含易错点或常见误解"
+          },
+          {
+            "type": "contains",
+            "pattern": "*.md",
+            "regex": "自测题",
+            "label": "应包含自测题章节"
+          },
+          {
+            "type": "contains",
+            "pattern": "*.md",
+            "regex": "两周|14\\s*天|第\\s*14\\s*天",
+            "label": "应包含两周复习计划"
+          },
+          {
+            "type": "contains",
+            "pattern": "*.md",
+            "regex": "答案与解析|参考答案",
+            "label": "应包含答案与解析章节"
+          },
+          {
+            "type": "command",
+            "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re, sys\nfiles=list(Path('/workspace/artifacts').glob('*.md'))\nif not files:\n    print('未找到 Markdown 文件')\n    sys.exit(1)\np=files[0]\ntext=p.read_text(encoding='utf-8')\n# 检查最后一个主要标题是否为答案解析\nheads=list(re.finditer(r'(?m)^#{1,3}\\s*(.+?)\\s*$', text))\nif not heads:\n    print('未找到标题')\n    sys.exit(1)\nlast=heads[-1].group(1)\nif not re.search(r'答案|解析|参考答案', last):\n    print('答案和解析未放在文档最后一个主要章节，最后标题为：'+last)\n    sys.exit(1)\n# 分离自测题与答案区\nans_start=heads[-1].start()\nbefore=text[:ans_start]\nafter=text[ans_start:]\nquiz_match=re.search(r'(?m)^#{1,3}\\s*.*自测题.*$', before)\nif not quiz_match:\n    print('未找到自测题章节')\n    sys.exit(1)\nquiz=before[quiz_match.end():]\nqnums=re.findall(r'(?m)^\\s*(?:[-*]\\s*)?(?:题\\s*)?(\\d{1,2})[\\.、）\\)]\\s+', quiz)\nqnums=[int(x) for x in qnums if 1 <= int(x) <= 10]\nif len(qnums) != 10 or sorted(set(qnums)) != list(range(1,11)):\n    print(f'自测题应为1-10共10道，当前识别为：{qnums}')\n    sys.exit(1)\nanums=re.findall(r'(?m)^\\s*(?:[-*]\\s*)?(?:题\\s*)?(\\d{1,2})[\\.、）\\)]\\s+', after)\nanums=[int(x) for x in anums if 1 <= int(x) <= 10]\nif len(set(anums)) < 10:\n    print(f'答案解析应覆盖10题，当前识别到答案编号：{anums}')\n    sys.exit(1)\nprint('自测题数量、答案覆盖和答案位置检查通过')\nPY",
+            "label": "应有10道自测题，答案解析覆盖10题且位于最后"
+          }
+        ],
+        "rejected": []
+      }
+    },
+    {
+      "seq": 244,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203349914,
+      "type": "phase",
+      "data": {
+        "phase": "execute"
+      }
+    },
+    {
+      "seq": 245,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203355946,
+      "type": "tool",
+      "data": {
+        "id": "call_8cgLnzbRyLLUmMPOg1jsSEYh",
+        "name": "plan_step",
+        "phase": "start",
+        "input": {
+          "id": "s1",
+          "status": "running"
+        }
+      }
+    },
+    {
+      "seq": 246,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203355947,
+      "type": "step",
+      "data": {
+        "id": "s1",
+        "status": "running",
+        "title": "识别目标"
+      }
+    },
+    {
+      "seq": 247,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203355948,
+      "type": "tool",
+      "data": {
+        "id": "call_8cgLnzbRyLLUmMPOg1jsSEYh",
+        "name": "plan_step",
+        "phase": "end",
+        "isError": false,
+        "output": "已记录：s1 → running",
+        "durationMs": 2,
+        "input": {
+          "id": "s1",
+          "status": "running"
+        }
+      }
+    },
+    {
+      "seq": 248,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203360658,
+      "type": "tool",
+      "data": {
+        "id": "call_mqg36hD0hygdhNmRy0NQ5Sc9",
+        "name": "plan_step",
+        "phase": "start",
+        "input": {
+          "id": "s1",
+          "status": "done",
+          "note": "确认最终交付一份 Markdown 学习笔记，必须包含：10 道自测题、文档最后的答案与解析、两周复习计划。"
+        }
+      }
+    },
+    {
+      "seq": 249,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203360685,
+      "type": "step",
+      "data": {
+        "id": "s1",
+        "status": "done",
+        "title": "识别目标",
+        "note": "确认最终交付一份 Markdown 学习笔记，必须包含：10 道自测题、文档最后的答案与解析、两周复习计划。"
+      }
+    },
+    {
+      "seq": 250,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203360688,
+      "type": "tool",
+      "data": {
+        "id": "call_mqg36hD0hygdhNmRy0NQ5Sc9",
+        "name": "plan_step",
+        "phase": "end",
+        "isError": false,
+        "output": "已记录：s1 → done",
+        "durationMs": 28,
+        "input": {
+          "id": "s1",
+          "status": "done",
+          "note": "确认最终交付一份 Markdown 学习笔记，必须包含：10 道自测题、文档最后的答案与解析、两周复习计划。"
+        }
+      }
+    },
+    {
+      "seq": 251,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203365229,
+      "type": "tool",
+      "data": {
+        "id": "call_7VZwehrnb5CPFswSXy4aFm0n",
+        "name": "plan_step",
+        "phase": "start",
+        "input": {
+          "id": "s2",
+          "status": "running"
+        }
+      }
+    },
+    {
+      "seq": 252,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203365233,
+      "type": "step",
+      "data": {
+        "id": "s2",
+        "status": "running",
+        "title": "读取讲义"
+      }
+    },
+    {
+      "seq": 253,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203365233,
+      "type": "tool",
+      "data": {
+        "id": "call_7VZwehrnb5CPFswSXy4aFm0n",
+        "name": "plan_step",
+        "phase": "end",
+        "isError": false,
+        "output": "已记录：s2 → running",
+        "durationMs": 4,
+        "input": {
+          "id": "s2",
+          "status": "running"
+        }
+      }
+    },
+    {
+      "seq": 254,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203368313,
+      "type": "tool",
+      "data": {
+        "id": "call_QzrJ4hU6kaFb1wzdWXWPdyxA",
+        "name": "read_file",
+        "phase": "start",
+        "input": {
+          "path": "/workspace/inputs/lecture-hypothesis-testing.md",
+          "limit": 200
+        }
+      }
+    },
+    {
+      "seq": 255,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203368317,
+      "type": "tool",
+      "data": {
+        "id": "call_QzrJ4hU6kaFb1wzdWXWPdyxA",
+        "name": "read_file",
+        "phase": "end",
+        "isError": false,
+        "output": "     1\t# 第 7 讲 假设检验入门（课堂笔记原文）\n     2\t\n     3\t上节课讲了抽样分布，这节讲假设检验。核心问题：样本里看到的差异，是真实存在，还是抽样误差？\n     4\t\n     5\t## 1. 基本思路：反证法\n     6\t先假设“没有差异”（原假设 H0），再看在 H0 成立时，观察到现在这样（或更极端）的数据的概率有多大。这个概率就是 p 值。p 值很小，说明“H0 成立却看到这种数据”很不寻常，于是拒绝 H0。\n     7\t注意：p 值不是“H0 为真的概率”。这是最常见的误解。\n     8\t\n     9\t## 2. 两类错误\n    10\t- 第一类错误（α）：H0 其实是真的，却拒绝了它。“冤枉好人”。显著性水平 α 通常取 0.05。\n    11\t- 第二类错误（β）：H0 其实是假的，却没拒绝。“放走坏人”。1-β 叫检验功效（power）。\n    12\t样本量越大，功效越高。α 和 β 此消彼长，固定样本量下不能同时减小。\n    13\t\n    14\t## 3. 步骤\n    15\t1) 写出 H0 与 H1（单侧还是双侧要在看数据前决定）\n    16\t2) 选检验统计量（均值比较常用 t 检验；比例用 z 检验；分类变量独立性用卡方检验）\n    17\t3) 定 α\n    18\t4) 算统计量和 p 值\n    19\t5) 下结论，并报告效应量（比如两组均值差、Cohen's d），不要只报“显著/不显著”\n    20\t\n    21\t## 4. t 检验\n    22\t- 单样本 t：样本均值和某个已知值比较\n    23\t- 独立样本 t：两组不同的人（例如 A/B 实验两组用户）\n    24\t- 配对 t：同一批人前后测（例如培训前后成绩）\n    25\t前提：近似正态（样本量大时由中心极限定理放宽）、独立；独立样本 t 还要看方差是否齐（不齐用 Welch t）。\n    26\t例：培训前后 12 人成绩差的均值 4.2 分，标准差 5.1，t = 4.2 / (5.1/√12) ≈ 2.85，自由度 11，双侧 p ≈ 0.016 < 0.05，拒绝“培训无效”。\n    27\t\n    28\t## 5. 常见坑\n    29\t- 多重比较：做 20 次检验，按 α=0.05 平均会有 1 次“假显著”。需要 Bonferroni 等校正。\n    30\t- 显著 ≠ 重要：样本极大时，微小差异也会显著，要看效应量。\n    31\t- 不显著 ≠ 没有差异：可能只是功效不够（样本太小）。\n    32\t- p-hacking：反复换方法、删数据直到 p<0.05。\n    33\t\n    34\t## 6. 课后\n    35\t下节讲置信区间，以及它和假设检验的对偶关系（95% 置信区间不包含 0 ⇔ 双侧 α=0.05 下显著）。\n    36\t",
+        "durationMs": 4,
+        "input": {
+          "path": "/workspace/inputs/lecture-hypothesis-testing.md",
+          "limit": 200
+        }
+      }
+    },
+    {
+      "seq": 256,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203372560,
+      "type": "tool",
+      "data": {
+        "id": "call_timjcFtxbFlxezij1x2eHAET",
+        "name": "plan_step",
+        "phase": "start",
+        "input": {
+          "id": "s2",
+          "status": "done",
+          "note": "已完整阅读 36 行讲义；主要知识点：假设检验反证法、H0/H1、p 值、α/β 与 power、检验步骤、t 检验类型与前提、培训前后配对 t 例子、多重比较/效应量/p-hacking 等常见坑。"
+        }
+      }
+    },
+    {
+      "seq": 257,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203372561,
+      "type": "step",
+      "data": {
+        "id": "s2",
+        "status": "done",
+        "title": "读取讲义",
+        "note": "已完整阅读 36 行讲义；主要知识点：假设检验反证法、H0/H1、p 值、α/β 与 power、检验步骤、t 检验类型与前提、培训前后配对 t 例子、多重比较/效应量/p-hacking 等常见坑。"
+      }
+    },
+    {
+      "seq": 258,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203372561,
+      "type": "tool",
+      "data": {
+        "id": "call_timjcFtxbFlxezij1x2eHAET",
+        "name": "plan_step",
+        "phase": "end",
+        "isError": false,
+        "output": "已记录：s2 → done",
+        "durationMs": 1,
+        "input": {
+          "id": "s2",
+          "status": "done",
+          "note": "已完整阅读 36 行讲义；主要知识点：假设检验反证法、H0/H1、p 值、α/β 与 power、检验步骤、t 检验类型与前提、培训前后配对 t 例子、多重比较/效应量/p-hacking 等常见坑。"
+        }
+      }
+    },
+    {
+      "seq": 259,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203375970,
+      "type": "error",
+      "data": {
+        "phase": "execute",
+        "message": "已叫停",
+        "kept": []
+      }
+    },
+    {
+      "seq": 260,
+      "taskId": "t_261202_d6270f",
+      "ts": 1796203375970,
+      "type": "status",
+      "data": {
+        "status": "stopped"
+      }
+    }
+  ],
+  "live": false
+}

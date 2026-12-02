@@ -4,6 +4,7 @@ title: 日报
 description: 基于当天的工作记忆生成日报（站会 / 日报群）。用户提到“日报 / 今天做了什么 / 站会”时使用。
 icon: clock
 category: 工作复盘
+triggers: [日报, 今天做了什么, 今日总结]
 args:
   - name: day
     label: 日期

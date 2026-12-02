@@ -1,0 +1,155 @@
+{
+  "task": {
+    "id": "t_261202_1da057",
+    "title": "记录报告约定",
+    "input": "记住：「Q4销售复盘」这个项目的报告约定——金额统一用万元、保留 1 位小数；报告文件命名为 YYYYMMDD-主题.html；开头先写三条结论，再放图表。",
+    "status": "done",
+    "phase": "done",
+    "complexity": "simple",
+    "kind": "memory",
+    "checks": [],
+    "artifacts": [],
+    "memories": [],
+    "inputs": [],
+    "metrics": {
+      "durationMs": 11614,
+      "firstPass": true,
+      "repairRounds": 0,
+      "planRevisions": 0,
+      "toolCalls": 0,
+      "toolErrors": 0,
+      "interventions": 0,
+      "repeatCorrections": 0,
+      "memoriesUsed": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    "createdAt": 1796202552906,
+    "updatedAt": 1796202564523,
+    "sessionId": "20261202-d642e361",
+    "project": "Q4销售复盘",
+    "answer": "好的，记下了：\n- 新记住 [M#1]（project:Q4销售复盘）金额单位：该项目的报告中金额统一使用万元，并保留1位小数。\n- 新记住 [M#2]（project:Q4销售复盘）文件命名：该项目的报告文件命名格式为 YYYYMMDD-主题.html。\n- 新记住 [M#3]（project:Q4销售复盘）报告结构：该项目的报告开头先写三条结论，再放图表。\n\n之后的任务会自动找回并应用这些约定；可以在「记忆」里查看、修改或删除。"
+  },
+  "events": [
+    {
+      "seq": 1,
+      "taskId": "t_261202_1da057",
+      "ts": 1796202552909,
+      "type": "status",
+      "data": {
+        "status": "queued",
+        "input": "记住：「Q4销售复盘」这个项目的报告约定——金额统一用万元、保留 1 位小数；报告文件命名为 YYYYMMDD-主题.html；开头先写三条结论，再放图表。",
+        "inputs": []
+      }
+    },
+    {
+      "seq": 2,
+      "taskId": "t_261202_1da057",
+      "ts": 1796202552909,
+      "type": "status",
+      "data": {
+        "status": "running"
+      }
+    },
+    {
+      "seq": 3,
+      "taskId": "t_261202_1da057",
+      "ts": 1796202552909,
+      "type": "phase",
+      "data": {
+        "phase": "triage"
+      }
+    },
+    {
+      "seq": 4,
+      "taskId": "t_261202_1da057",
+      "ts": 1796202557133,
+      "type": "triage",
+      "data": {
+        "kind": "memory",
+        "complexity": "simple",
+        "project": "Q4销售复盘",
+        "reason": "用户是在要求记录一个项目级别的长期报告约定，没有具体待执行产出任务。",
+        "heuristic": "complex",
+        "byModel": true
+      }
+    },
+    {
+      "seq": 5,
+      "taskId": "t_261202_1da057",
+      "ts": 1796202557136,
+      "type": "remember",
+      "data": {
+        "action": "created",
+        "id": 1,
+        "scope": "project:Q4销售复盘",
+        "subject": "金额单位",
+        "content": "该项目的报告中金额统一使用万元，并保留1位小数。",
+        "status": "active",
+        "previous": null,
+        "reason": "没有相近的已有记忆"
+      }
+    },
+    {
+      "seq": 6,
+      "taskId": "t_261202_1da057",
+      "ts": 1796202561332,
+      "type": "remember",
+      "data": {
+        "action": "created",
+        "id": 2,
+        "scope": "project:Q4销售复盘",
+        "subject": "文件命名",
+        "content": "该项目的报告文件命名格式为 YYYYMMDD-主题.html。",
+        "status": "active",
+        "previous": null,
+        "reason": "新记忆描述的是报告文件命名格式，与已有记忆中金额单位规范无关。"
+      }
+    },
+    {
+      "seq": 7,
+      "taskId": "t_261202_1da057",
+      "ts": 1796202564522,
+      "type": "remember",
+      "data": {
+        "action": "created",
+        "id": 3,
+        "scope": "project:Q4销售复盘",
+        "subject": "报告结构",
+        "content": "该项目的报告开头先写三条结论，再放图表。",
+        "status": "active",
+        "previous": null,
+        "reason": "新记忆讲的是报告结构排版，和已有记忆中的文件命名或金额单位都不是同一主题。"
+      }
+    },
+    {
+      "seq": 8,
+      "taskId": "t_261202_1da057",
+      "ts": 1796202564523,
+      "type": "phase",
+      "data": {
+        "phase": "deliver"
+      }
+    },
+    {
+      "seq": 9,
+      "taskId": "t_261202_1da057",
+      "ts": 1796202564523,
+      "type": "phase",
+      "data": {
+        "phase": "done"
+      }
+    },
+    {
+      "seq": 10,
+      "taskId": "t_261202_1da057",
+      "ts": 1796202564523,
+      "type": "status",
+      "data": {
+        "status": "done",
+        "durationMs": 11614
+      }
+    }
+  ],
+  "live": false
+}

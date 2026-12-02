@@ -61,7 +61,7 @@ function WorkList() {
       </div>
       {merged.length === 0 && !who ? (
         <div className="mt-10">
-          <EmptyState title="还没有工作" description="在对话里交给 Crab 一件需要花时间的事，它会派给合适的团队成员。" action={<Button onClick={() => navigate('/')}>去对话</Button>} />
+          <EmptyState title="还没有工作" description="在对话里交给 Crab 一件需要花时间的事，它会派给合适的团队成员。" action={<Button onClick={() => navigate('/chat')}>去对话</Button>} />
         </div>
       ) : (
         <div className="mt-5 flex min-h-0 flex-1 gap-3 overflow-x-auto pb-2">

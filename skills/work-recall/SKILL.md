@@ -4,6 +4,7 @@ title: 工作回溯
 description: 回答“我之前做过 / 讨论过 / 处理过某件事吗”“某个问题上次怎么解决的”这类问题，基于工作记忆给出带证据的答复。
 icon: memory
 category: 工作复盘
+triggers: [做过什么, 上次, 回忆, 之前怎么, 找回]
 args:
   - name: question
     label: 想找什么

@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crab RSI Super Agent 技术大纲</title>
+<style>
+*{box-sizing:border-box}
+html{background:#f6f7f8;color:#373737;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",-apple-system,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1280px;margin:auto;padding:12px 16px 40px}
+.page{container-type:inline-size;background:#fff;box-shadow:0 0 0 1px #e5e5e5;margin:14px 0;position:relative}
+.paper{position:relative;aspect-ratio:16/9;overflow:hidden;padding:4.2cqw 4.3cqw 5.2cqw;font-size:1.5cqw;line-height:1.5;display:flex;flex-direction:column}
+.heading{position:relative;margin:0 0 .5cqw;padding-left:1.6cqw;font-size:2.3cqw;line-height:1.32;font-weight:600;letter-spacing:-.04cqw;color:#2e2e2e}
+.heading::before{content:"";position:absolute;left:0;top:.15cqw;width:1.05cqw;height:3cqw;background:linear-gradient(105deg,#ffe99c,#ffc83b)}
+.sub{color:#818181;font-size:1.2cqw;margin:0 0 1.6cqw 1.6cqw}
+.logo{position:absolute;right:3cqw;top:3.6cqw;font:800 1.6cqw/1 Arial,sans-serif;color:#e8b800;letter-spacing:.05cqw}
+.logo small{display:block;font:500 .7cqw/1.4 "PingFang SC",sans-serif;color:#c9a300;letter-spacing:0;text-align:right}
+.source{position:absolute;left:4.3cqw;bottom:1.6cqw;font-size:.95cqw;color:#8a8a8a}
+.mountain{position:absolute;left:0;right:0;bottom:0;height:3.4cqw;pointer-events:none}
+.grow{flex:1;min-height:0}
+.row{display:flex;gap:1.6cqw}
+.col{display:flex;flex-direction:column;gap:1.1cqw}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqw}
+.card{background:#f1f1f1;border-left:.55cqw solid #ffda29;padding:1.3cqw 1.4cqw;color:#383838}
+.card h4{margin:0 0 .5cqw;font-size:1.45cqw;font-weight:600}
+.card p{margin:0;color:#5f5f5f;font-size:1.2cqw;line-height:1.55}
+.value{font-size:3.1cqw;line-height:1.15;font-weight:500;color:#222;margin:0 0 .6cqw}
+.value small{font-size:1.3cqw;color:#777;font-weight:400;margin-left:.3cqw}
+.kpi-l{font-size:1.25cqw;font-weight:600;color:#333}
+.kpi-s{font-size:1.05cqw;color:#858585}
+.sq{margin:0;padding:0;list-style:none}
+.sq li{margin:0 0 .75cqw;line-height:1.5;font-size:1.3cqw;padding-left:1.1cqw;position:relative}
+.sq li::before{content:"";position:absolute;left:0;top:.62cqw;width:.6cqw;height:.6cqw;background:#ffd426}
+.sq b{font-weight:600;color:#222}
+.tbl table{border-collapse:separate;border-spacing:.25cqw;width:100%;font-size:1.13cqw;line-height:1.38;table-layout:fixed}
+.tbl th,.tbl td{text-align:left;padding:.5cqw .8cqw;vertical-align:top}
+.tbl th{background:#ffda29;font-weight:600;color:#242424}
+.tbl tr:nth-child(odd) td{background:#f4f4f4}
+.tbl td:first-child{font-weight:600}
+.tbl.dark th{background:#333;color:#fff}
+.box{border-radius:.5cqw;padding:1cqw 1.2cqw;font-size:1.12cqw;line-height:1.45}
+.blue{background:#7ea6dc;color:#0f1d33;border:.15cqw solid #4f78b0}
+.blue-soft{background:#e7eefa;border:.15cqw solid #8aa7d6}
+.pink{background:#fbd4c4;border:.18cqw dashed #e0503a}
+.pinkline{border:.18cqw dashed #9a3fb0}
+.frame{border:.15cqw solid #b9c3cf;border-radius:.7cqw;background:#f4f7fb;padding:1cqw 1.2cqw;position:relative}
+.frame-t{font-size:1.75cqw;color:#2b3c54;text-align:center;margin:-.2cqw 0 .7cqw;font-weight:500;letter-spacing:.02cqw}
+.chip{display:inline-block;padding:.25cqw .7cqw;font-size:1.05cqw;border-radius:.3cqw;margin:.15cqw .2cqw .15cqw 0;color:#fff;font-weight:500}
+.c-out{background:#e8401f}.c-rev{background:#3fb24a}.c-ans{background:#2f5aa8}.c-gray{background:#fff;color:#333;border:.12cqw solid #aaa}
+.arrow{color:#2f5aa8;font-weight:700;font-size:1.6cqw;display:flex;align-items:center;justify-content:center}
+.note{font-size:1.05cqw;color:#c0392b;text-align:center;font-family:Georgia,serif}
+.mono{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.95em}
+.gold{background:#ffda29}.pale{background:#fff4bf}.strip{padding:.5cqw 1cqw;font-weight:600;text-align:center}
+.part{display:grid;grid-template-columns:38% 1fr;height:100%}
+.numeral{font:900 34cqw/.78 Arial,"Helvetica Neue",sans-serif;color:#facd48;letter-spacing:-1.6cqw;text-align:center;align-self:center}
+.part-name{align-self:center;padding-left:2cqw}
+.part-name .p{font-size:1.4cqw;color:#9a8a3a;letter-spacing:.3cqw}
+.part-name h2{font-size:3.6cqw;margin:.6cqw 0;font-weight:700;color:#2e2e27}
+.part-name .d{font-size:1.6cqw;color:#666}
+.toc{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2cqw;margin-top:1cqw}
+.toc div{border-top:.5cqw solid #ffda29;padding-top:1cqw}
+.toc b{display:block;font:800 3.4cqw/1 Arial,sans-serif;color:#facd48}
+.toc span{display:block;font-size:1.45cqw;font-weight:600;margin:.6cqw 0 .3cqw}
+.toc em{font-style:normal;font-size:1.1cqw;color:#7a7a7a}
+.flow{display:flex;align-items:stretch;gap:.6cqw}
+.flow .n{flex:1;background:#f1f1f1;border-top:.45cqw solid #ffda29;padding:.8cqw .8cqw;font-size:1.08cqw;line-height:1.4}
+.flow .n b{display:block;font-size:1.25cqw;margin-bottom:.25cqw;color:#222}
+.flow .n.k{background:#fff4bf}
+.flow .a{align-self:center;color:#c9a300;font-weight:800;font-size:1.4cqw}
+.case h4{margin:0 0 .4cqw;font-size:1.35cqw}
+.bad{color:#c0392b}.good{color:#22863a}
+.small{font-size:1.05cqw;color:#6f6f6f}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:2.4cqw;height:100%;align-items:center}
+.hero h1{font-size:4.2cqw;line-height:1.2;margin:0 0 1.2cqw;color:#222;letter-spacing:-.1cqw}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,#ffe066 62%)}
+.hero p{font-size:1.5cqw;color:#555;margin:0 0 .8cqw}
+.shot{width:100%;border:.12cqw solid #ddd;border-radius:.6cqw;display:block}
+.cap{font-size:1cqw;color:#888;text-align:center;margin-top:.3cqw}
+@media (max-width:820px){
+  .paper{aspect-ratio:auto;font-size:13px;padding:22px 16px 46px}
+  .page{container-type:normal}
+  .heading{font-size:20px;padding-left:16px}.heading::before{width:9px;height:26px}
+  .sub{font-size:12px;margin-left:16px}
+  .g2,.g3,.g4,.toc,.hero,.part{grid-template-columns:1fr}
+  .row,.flow{flex-direction:column}
+  .flow .a{transform:rotate(90deg)}
+  .card h4,.kpi-l{font-size:15px}.card p,.sq li,.box,.tbl table,.flow .n{font-size:13px}
+  .value{font-size:28px}.numeral{font-size:120px}.toc b{font-size:28px}.toc span{font-size:15px}
+  .logo,.mountain{display:none}.source{position:static;margin-top:10px;font-size:11px}
+  .hero h1{font-size:28px}.hero p{font-size:14px}.part-name h2{font-size:26px}
+  .frame-t{font-size:16px}.chip{font-size:12px}.note,.small,.cap,.kpi-s{font-size:11px}
+}
+</style>
+</head>
+<body>
+<main>
+
+<!-- 1 封面 -->
+<section class="page"><div class="paper">
+  <div class="logo">CRAB<small>RSI Super Agent</small></div>
+  <div class="hero grow">
+    <div>
+      <p class="small" style="letter-spacing:.2cqw">技术大纲 · 2026-12-02 · v0.6</p>
+      <h1>一个<em>真正把事做完</em>、<br>并且<em>越用越好</em>的个人助手</h1>
+      <p>面向日常工作与学习：提出需求 → 找回记忆 → 制定大纲 → 调用 Skill → 沙箱执行 → 检查 → 交付可用文件 → 复盘沉淀。</p>
+      <p class="small">不是编码助手。产品形态是一个工作台；本文所有数字来自本机真实执行记录（<span class="mono">examples/acceptance/records/</span>）。</p>
+    </div>
+    <div class="g2" id="cover-kpi">
+      <div class="card"><div class="value" data-k="tasks">5<small>个 / 6 步</small></div><div class="kpi-l">真实验收任务</div><div class="kpi-s">第 3 轮验收 · gpt-5.5 · 本机 Seatbelt 沙箱</div></div>
+      <div class="card"><div class="value" data-k="success">5/5<small>第 3 轮</small></div><div class="kpi-l">最终交付成功率</div><div class="kpi-s">规则检查 + 评审全部通过</div></div>
+      <div class="card"><div class="value" data-k="recall">4/4<small>条约定</small></div><div class="kpi-l">跨会话记忆命中</div><div class="kpi-s">新会话自动找回项目约定</div></div>
+      <div class="card"><div class="value" data-k="replay">5/5<small>个产物</small></div><div class="kpi-l">回放复现一致</div><div class="kpi-s">不调模型，只凭执行记录</div></div>
+    </div>
+  </div>
+  <svg class="mountain" viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="M0 34 C80 30 120 22 180 26 S300 36 380 30 520 14 600 22 760 34 840 20 920 8 1000 26" fill="none" stroke="#f3dc2a" stroke-width="3"/></svg>
+</div></section>
+
+<!-- 2 目录 -->
+<section class="page"><div class="paper">
+  <h2 class="heading">目录</h2>
+  <p class="sub">执行 → 检查 → 复盘 → 沉淀 → 复用，每一环都要可验证、可追溯、可回退</p>
+  <div class="toc">
+    <div><b>01</b><span>定位与难点</span><em>为什么“能做完”比“会回答”难，为什么“自我改进”容易变坏</em></div>
+    <div><b>02</b><span>任务闭环</span><em>自适应规划：简单直接做，复杂先列提纲，中途自我修正</em></div>
+    <div><b>03</b><span>三大机制</span><em>记忆 · Skill · 沙箱：能力边界、输入输出、记录与权限</em></div>
+    <div><b>04</b><span>持续改进</span><em>检查仲裁、证据化评审、门禁与回退、怎么衡量变好</em></div>
+    <div><b>05</b><span>产品与验收</span><em>工作台体验；用真实任务跑通全链路的记录与产物</em></div>
+  </div>
+  <div class="grow"></div>
+  <div class="g3" style="margin-top:2cqw">
+    <div class="card"><h4>参考与取舍</h4><p>记忆：MemoryBread（本机采集 + 证据编号）、claude-mem（按原话回翻）。团队与看板：Multica。Harness：DeepSeek Harness（一切皆插件）。</p></div>
+    <div class="card"><h4>&nbsp;</h4><p>闭环：LoopForge（可重复 LOOP、检查点、人批准）、PlanWeave（计划→可认领节点，每次运行留痕）。Super agent：DSH Superagent Prototype。</p></div>
+    <div class="card"><h4>&nbsp;</h4><p>思考组织：Outline-Thinker —— 先列提纲、插入 Revise 块自纠错、按复杂度分配思考预算（Adaptive Thinking）。</p></div>
+  </div>
+  <div class="source">参考资料镜像：crab-ts/docs/（memorybread、LoopForge、PlanWeave、deepseek-harness、dsh-superagent-prototype、claude-mem…）</div>
+</div></section>
+
+<!-- 3 PART 01 -->
+<section class="page"><div class="paper"><div class="part">
+  <div class="numeral">01</div>
+  <div class="part-name"><div class="p">PART 01</div><h2>定位与难点</h2><div class="d">从“返回一段回答”到“交付一个能用的文件”</div></div>
+</div></div></section>
+
+<!-- 4 难点 -->
+<section class="page"><div class="paper">
+  <h2 class="heading">问题与挑战：Agent 越能自我改进，越容易把错误固化</h2>
+  <p class="sub">定位 · 难点</p>
+  <div class="g2 grow">
+    <div class="card"><h4>01　检查本身会错</h4><p>规划器把约束翻译成自动检查时会写错：约定要“万元”，它却生成“不准出现‘元’”。修复循环于是逼执行者把“万元”改成“万”——为了过检查而违背用户。<b>（真实冒烟中发生过，见 PART 04）</b></p></div>
+    <div class="card"><h4>02　评审员会幻觉</h4><p>模型评审在截断内容上判“文件名不符”，而文件名完全一致。不加约束地把评审意见当事实，会制造无谓返工甚至错误修改。</p></div>
+    <div class="card"><h4>03　一次错误被沉淀成长期经验</h4><p>失败任务的复盘最容易产出“坏经验”（例如“全文清零‘元’字”）。如果直接生效，之后的每个任务都会被带偏，而且很难发现。</p></div>
+    <div class="card"><h4>04　长链路失败难定位、难恢复</h4><p>十几步、几十次工具调用之后失败：哪一步出的问题？已有文件还在不在？重试是从头再来，还是从失败处继续？结果能否复现？</p></div>
+  </div>
+  <div class="strip pale" style="margin-top:1.4cqw">设计主线：<b>信号来自真实执行，而不是模型自评；任何自我修改都要有证据、有门禁、可回退</b></div>
+  <div class="source">docs/tech/2026-12-02-rsi.md（上一版 RSI 原则）· 本版实现：server/task/ · server/memory/facts.ts · server/skills/registry.ts</div>
+</div></section>
+
+<!-- 5 总体架构 -->
+<section class="page"><div class="paper">
+  <h2 class="heading">总体架构：一次任务就是一条可回放的闭环</h2>
+  <p class="sub">任务流水线 · server/task/pipeline.ts</p>
+  <div class="flow">
+    <div class="n k"><b>① 分诊</b>简单 / 复杂；是不是“只要记住”；抽取长期约定</div><div class="a">›</div>
+    <div class="n"><b>② 选技能</b>触发词 + 描述相似 + 依赖可用 + 历史成功率，可解释排序</div><div class="a">›</div>
+    <div class="n"><b>③ 找回记忆</b>范围 + 相似度 + 置信度 + 历史效果，模型过滤</div><div class="a">›</div>
+    <div class="n k"><b>④ 大纲</b>目标 · 约束[M#] · 步骤与判据 · 交付物 · 派生检查</div>
+  </div>
+  <div class="flow" style="margin-top:.9cqw">
+    <div class="n"><b>⑤ 沙箱执行</b>plan_step 汇报；做不通时 plan_revise 改计划</div><div class="a">›</div>
+    <div class="n k"><b>⑥ 检查</b>硬检查（技能）+ 软检查（大纲）+ 仲裁 + 证据化评审</div><div class="a">›</div>
+    <div class="n"><b>⑦ 修复</b>带失败项与命中片段回到执行，最多 2 轮</div><div class="a">›</div>
+    <div class="n"><b>⑧ 交付</b>带 sha256 的产物清单；trace.jsonl 落盘</div><div class="a">›</div>
+    <div class="n k"><b>⑨ 复盘沉淀</b>验证过 → 生效；未验证 → 待确认；技能 → 试用</div>
+  </div>
+  <div class="g3 grow" style="margin-top:1.5cqw">
+    <div class="card"><h4>唯一事实来源：执行记录</h4><p>task_events 只追加：阶段、计划与修订、每次工具调用的完整输入 / 输出 / 退出码 / 耗时、检查结果、错误、复盘。界面时间线、失败定位、复盘、回放都只读它。</p></div>
+    <div class="card"><h4>失败不丢结果</h4><p>任何阶段失败：收集已有产物、标出失败步骤；重试在<b>同一会话、同一工作区</b>从失败处继续；服务重启时运行中的任务标为中断、可续做。</p></div>
+    <div class="card"><h4>人随时可介入</h4><p>运行中补充 / 纠正：先停在安全点，再带着新信息在同一会话继续；纠正里的长期约定直接写入记忆，计入“介入次数”和“重复纠错”。</p></div>
+  </div>
+  <div class="source">server/task/pipeline.ts · server/task/store.ts（task.db）· ~/.crab/tasks/&lt;id&gt;/trace.jsonl</div>
+</div></section>
+
+<!-- 6 PART 02 -->
+<section class="page"><div class="paper"><div class="part">
+  <div class="numeral">02</div>
+  <div class="part-name"><div class="p">PART 02</div><h2>自适应规划</h2><div class="d">先列提纲，再想透难题；发现矛盾就回头改</div></div>
+</div></div></section>
+
+<!-- 7 结构化大纲 -->
+<section class="page"><div class="paper">
+  <h2 class="heading">思考组织 ② 结构化大纲：先列提纲，再动手</h2>
+  <p class="sub">思考组织 · 思考预算怎么分配</p>
+  <div class="row grow">
+    <div style="flex:1.55" class="col">
+      <div class="frame">
+        <div class="frame-t">Outline-Generation（规划阶段）</div>
+        <div class="row" style="align-items:center">
+          <div class="box blue" style="flex:1.1">
+            ● 请求原文<br>&nbsp;&nbsp;<span class="small" style="color:#16253d">“做成复盘报告，周一给区域负责人”</span><br>
+            <span class="pinkline" style="display:block;padding:.4cqw .5cqw;margin:.3cqw 0">● 输入文件前 8 行<br>● 召回的记忆 [M#1][M#2][M#3]<br>● 候选技能清单与检查</span>
+            ● 允许的检查类型
+          </div>
+          <div class="col" style="align-items:center;gap:.3cqw"><div class="note">保留约束<br>逐条落地</div><div class="arrow">→</div><div class="box c-gray" style="background:#eef2f8">Planner<br>LLM</div><div class="arrow">→</div></div>
+          <div class="box pink" style="flex:1.2">
+            ● 大纲（阶段式步骤）<br>
+            &nbsp;&nbsp;目标：交付什么、给谁<br>
+            &nbsp;&nbsp;约束：万元·1 位小数 [M#1]<br>
+            &nbsp;&nbsp;s1 识别目标 ✓判据<br>
+            &nbsp;&nbsp;s2 检查数据 ✓判据<br>
+            &nbsp;&nbsp;s3 清洗 · s4 汇总 · s5 出报告<br>
+            &nbsp;&nbsp;s6 自查交付<br>
+            &nbsp;&nbsp;检查：命名 /^\d{8}-/ (memory:#2)
+          </div>
+        </div>
+      </div>
+      <div class="frame">
+        <div class="frame-t">按复杂度分配（Adaptive）</div>
+        <div class="g3">
+          <div class="box blue-soft"><b>Stage 1 · 简单</b><br><span class="chip c-gray">请求</span>→<span class="chip c-ans">结果</span><br><span class="small">不列大纲、不等确认，直接做；没有产物就不跑检查</span></div>
+          <div class="box blue-soft"><b>Stage 2 · 复杂</b><br><span class="chip c-gray">请求</span>→<span class="chip c-out">大纲</span>→<span class="chip c-ans">交付</span><br><span class="small">有输入文件 / 要产出文档 / 多约束 → 先出大纲</span></div>
+          <div class="box blue-soft"><b>Stage 3 · 自纠错</b><br><span class="chip c-out">大纲</span><span class="chip c-rev">Revise</span><span class="chip c-ans">交付</span><br><span class="small">执行中 plan_revise；检查不过 → 修复轮</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1" class="col">
+      <ul class="sq">
+        <li><b>大纲化：</b>规划器只输出目标、约束、3~7 个阶段步骤和“完成判据”，不写长篇推理；判据可观察（文件名、行数、校验输出）。</li>
+        <li><b>自纠错：</b>执行者发现“提示 172 行、实际 170 行”“日期有两种格式”时调用 plan_revise：已完成步骤保留，剩余步骤重写，原因写进记录（真实验收中出现过多次）。</li>
+        <li><b>自适应：</b>分诊先用规则粗判（附件、动词、长度），再由小模型确认；有附件一律走复杂档。简单问答几秒完成，不展示无意义的计划。</li>
+      </ul>
+      <div class="g2" style="margin-top:auto">
+        <div class="card"><div class="value" data-k="revisions">7<small>次</small></div><div class="kpi-l">计划修订次数</div><div class="kpi-s">验收任务中执行者主动改计划</div></div>
+        <div class="card"><div class="value" data-k="simple">9<small>秒</small></div><div class="kpi-l">简单任务耗时</div><div class="kpi-s">跳过大纲，直接作答</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="source">Outline-Thinker: Teaching LLMs to Reason with Self-Reflective Long-CoT（KDD 2026）的思路落到 Agent 执行层 · server/task/pipeline.ts: triage() / plan() / revise()</div>
+</div></section>
+
+<!-- 8 PART 03 -->
+<section class="page"><div class="paper"><div class="part">
+  <div class="numeral">03</div>
+  <div class="part-name"><div class="p">PART 03</div><h2>记忆 · Skill · 沙箱</h2><div class="d">三个机制都必须真实参与执行，而不是停留在界面上</div></div>
+</div></div></section>
+
+<!-- 9 记忆 -->
+<section class="page"><div class="paper">
+  <h2 class="heading">记忆机制：记什么、何时写、怎么找回、怎么改错</h2>
+  <p class="sub">长期记忆 · server/memory/facts.ts（与工作痕迹库 memory.db 同库不同表）</p>
+  <div class="row grow">
+    <div class="tbl" style="flex:1.35">
+      <table>
+        <tr><th style="width:17%">环节</th><th>做法</th></tr>
+        <tr><td>记什么</td><td>只记<b>会影响以后行为</b>的结论：约定（convention）、偏好、项目事实、验证过的经验（lesson）。一次性的任务参数不记。范围：全局 / 项目 / 技能 / 环境</td></tr>
+        <tr><td>何时写</td><td>① 分诊时抽取用户原话里的长期约定（带原文引用）② 执行中 remember 工具 ③ 用户纠正（来源 correction，置信 0.95）④ 复盘（来源 reflection，默认待确认）</td></tr>
+        <tr><td>写入判定</td><td>先找同范围相近条目，判定 <b>重复</b>（强化，repeat+1）/ <b>更新或冲突</b>（新条目取代旧条目，旧条目留在版本链）/ <b>无关</b>。复盘经验与“你亲口说的”冲突时不覆盖，记为待确认</td></tr>
+        <tr><td>怎么找回</td><td>字符二元组相似度粗排（中文无需分词、可解释命中词）+ 项目名命中 + 技能范围 + 置信度 + 历史效果 + 新鲜度 → 小模型过滤“字面相似但无关”的条目并说明怎么应用</td></tr>
+        <tr><td>怎么用</td><td>注入 &lt;memories&gt;，执行者用 [M#id] 标注应用；规划器把约定翻译成<b>记忆派生检查</b>（如文件命名正则），交付前自动核对</td></tr>
+        <tr><td>过期与纠错</td><td>valid_until 到期自动 expired；120 天未用降权；用到它的任务连续失败 → 复盘经验自动降为待确认；用户可修改（生成新版本）、删除（软删可恢复）、回退到任一旧版本</td></tr>
+      </table>
+    </div>
+    <div style="flex:.8" class="col">
+      <div class="frame" style="padding:.9cqw">
+        <div class="frame-t" style="font-size:1.4cqw">状态机</div>
+        <div class="box blue-soft" style="text-align:center"><span class="chip c-gray">pending 待确认</span> → 确认 / 再次独立得出 → <span class="chip c-rev">active</span></div>
+        <div class="box blue-soft" style="text-align:center;margin-top:.5cqw"><span class="chip c-rev">active</span> → 新说法 → <span class="chip c-gray">superseded</span><br>→ 到期 → <span class="chip c-gray">expired</span>　→ 删除 → <span class="chip c-gray">deleted</span></div>
+        <div class="small" style="margin-top:.5cqw">每次变化写 fact_log：谁、何时、因为哪个任务、什么理由。</div>
+      </div>
+      <div class="card"><h4>跨会话生效的验证</h4><p>会话 1 只说约定；会话 2（新进程、新会话）上传数据要报告 → 召回 3 条约定并逐条落进大纲约束与检查；文件名、单位、结构全部由检查核对。</p></div>
+    </div>
+  </div>
+  <div class="source">MemoryBread：本机采集 + [#编号] 证据 · claude-mem：按原话回翻 · 本版新增：语义记忆层（facts / fact_log）、写入判定、版本链、效果记账</div>
+</div></section>
+
+<!-- 10 Skill -->
+<section class="page"><div class="paper">
+  <h2 class="heading">Skill 机制：能力边界清楚，修改有版本、有门禁</h2>
+  <p class="sub">技能清单 + 不可变版本 · server/skills/registry.ts · skills/*/SKILL.md</p>
+  <div class="row grow">
+    <div class="col" style="flex:1">
+      <div class="tbl"><table>
+        <tr><th style="width:22%">清单字段</th><th>作用</th></tr>
+        <tr><td>triggers / description</td><td>选择依据：命中词、描述相似度，排序理由展示给用户</td></tr>
+        <tr><td>requires</td><td>依赖命令（python3…），缺失时降权并说明</td></tr>
+        <tr><td>inputs / outputs</td><td>输入输出约定：outputs 是 artifacts 下的 glob</td></tr>
+        <tr><td>checks</td><td><b>硬检查</b>：产物存在、HTML 结构、内嵌 SVG、不依赖外网、CSV 列一致…</td></tr>
+        <tr><td>正文 + 脚本</td><td>做法说明；自带脚本挂载在只读 /opt/skills/&lt;name&gt;/（如纯标准库的 svgchart.py）</td></tr>
+      </table></div>
+      <div class="g3">
+        <div class="card"><h4>数据分析报告</h4><p>CSV → 清洗 → 汇总表 → 内嵌 SVG 的单文件 HTML</p></div>
+        <div class="card"><h4>学习笔记与自测</h4><p>讲义 → 知识结构、易错点、自测题与解析、复习计划</p></div>
+        <div class="card"><h4>文档撰写</h4><p>要点 → 纪要 / 方案 / 邮件，禁止残留占位</p></div>
+      </div>
+    </div>
+    <div class="col" style="flex:.9">
+      <div class="frame">
+        <div class="frame-t">版本与门禁</div>
+        <div class="box blue-soft"><b>v1 stable</b>　内置技能首次同步；源头改动 → 新稳定版</div>
+        <div class="arrow">↓ 任务成功且经验已验证</div>
+        <div class="box pink"><b>v2 trial</b>　经验只追加到固定小节，<b>≤12 条、去重</b>，防止提示词越改越长</div>
+        <div class="row" style="margin-top:.6cqw">
+          <div class="box" style="flex:1;background:#e6f4ea;border:.15cqw solid #3fb24a"><b class="good">转正</b>：接下来 2 次任务首次通过率、修复轮数不差于基线</div>
+          <div class="box" style="flex:1;background:#fde8e6;border:.15cqw solid #e0503a"><b class="bad">回退</b>：试用期内任一任务检查最终失败，立即回到 v1</div>
+        </div>
+      </div>
+      <ul class="sq"><li><b>失败恢复：</b>技能检查失败 → 修复轮；仍失败 → 保留产物、标出步骤，可续做</li><li><b>人工控制：</b>任一版本可转正、回退、固定；每版显示 diff、依据任务、各版本成功率</li></ul>
+    </div>
+  </div>
+  <div class="source">DeepSeek Harness：技能 = 说明 + 原子工具；Claude Code SKILL.md 渐进披露 · 本版新增：清单化（输入/输出/检查/依赖）、版本快照、试用门禁、按版本统计效果</div>
+</div></section>
+
+<!-- 11 沙箱 -->
+<section class="page"><div class="paper">
+  <h2 class="heading">沙箱机制：真实执行、文件管理、权限边界、可复现</h2>
+  <p class="sub">本机进程沙箱 · server/sandbox/sandbox.ts（macOS Seatbelt / Linux bubblewrap）</p>
+  <div class="g2 grow">
+    <div class="col">
+      <div class="tbl"><table>
+        <tr><th style="width:24%">边界</th><th>默认</th></tr>
+        <tr><td>文件</td><td>只能写本任务工作区；读敏感目录（.ssh、.aws、Keychains、密钥文件）被拒</td></tr>
+        <tr><td>网络</td><td>默认断网；越权需用户逐次批准（escalate + 理由）</td></tr>
+        <tr><td>资源</td><td>单次命令 120s（上限 600s），输出 512KB 截断；并发任务 ≤3；执行者单轮 ≤60 步、修复 ≤2 轮</td></tr>
+        <tr><td>目录约定</td><td>/workspace/inputs 输入 · /workspace/work 中间脚本 · /workspace/artifacts 交付物 · /opt/skills 只读技能</td></tr>
+      </table></div>
+      <div class="card"><h4>产物交付</h4><p>交付时扫描 artifacts，记录路径、大小、MIME、sha256；工作台预览（HTML/SVG 在 CSP + sandbox iframe 中隔离，CSV 渲染为表，Markdown 渲染）与下载；失败时已生成的文件同样保留并标注“失败前已生成”。</p></div>
+    </div>
+    <div class="col">
+      <div class="frame">
+        <div class="frame-t">执行记录 → 回放复现</div>
+        <div class="box blue-soft">task_events：每次 write_file / edit_file 的完整内容，每条 bash 命令、退出码、耗时、输出（≤6KB）</div>
+        <div class="arrow">↓ crab task replay &lt;id&gt; / 工作台「回放复现」</div>
+        <div class="box pink">不调用模型：新建空工作区 → 复制输入 → 按序重放写文件与命令 → 比对每个产物的 sha256，逐步报告退出码是否与原记录一致</div>
+      </div>
+      <div class="g2">
+        <div class="card"><div class="value" data-k="replay2">5/5</div><div class="kpi-l">回放产物哈希一致</div><div class="kpi-s">验收任务 · 不调模型</div></div>
+        <div class="card"><div class="value" data-k="toolcalls">141</div><div class="kpi-l">记录的工具调用</div><div class="kpi-s">全部可在时间线逐条展开</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="source">Codex CLI / deepseek-harness 的本机沙箱思路 · LoopForge：沙箱工作区 + 检查点 · 本版新增：产物清单与哈希、trace.jsonl、无模型回放</div>
+</div></section>
+
+<!-- 12 PART 04 -->
+<section class="page"><div class="paper"><div class="part">
+  <div class="numeral">04</div>
+  <div class="part-name"><div class="p">PART 04</div><h2>持续改进</h2><div class="d">执行 — 检查 — 复盘 — 沉淀 — 复用</div></div>
+</div></div></section>
+
+<!-- 13 检查与仲裁 -->
+<section class="page"><div class="paper">
+  <h2 class="heading">检查对齐 ① 先校准“裁判”：检查和评审本身也要被检查</h2>
+  <p class="sub">检查对齐 · 规则为主、评审为辅 · server/task/checks.ts · pipeline.ts: lintChecks() / arbitrate() / judge()</p>
+  <div class="row grow">
+    <div class="col" style="flex:1.2">
+      <div class="frame">
+        <div class="frame-t">三层检查</div>
+        <div class="g3">
+          <div class="box blue-soft"><b>硬检查</b><br>技能清单里的检查，版本化、可人审；不参与仲裁，失败必须修</div>
+          <div class="box pink"><b>软检查</b><br>规划器从约束 / 记忆派生；先做矛盾检测，失败后再仲裁</div>
+          <div class="box blue-soft"><b>评审</b><br>只看内容；每个阻断问题必须附<b>可在产物中逐字找到的证据</b></div>
+        </div>
+      </div>
+      <div class="tbl"><table>
+        <tr><th style="width:24%">防线</th><th>机制</th></tr>
+        <tr><td>规划时矛盾检测</td><td>记忆派生的“不应包含 /X/”若命中该记忆自身要求的内容（且前面没有“不要/禁止”等否定词），直接丢弃并留痕</td></tr>
+        <tr><td>执行后仲裁</td><td>软检查失败 → 带命中片段（前后 24 字）和来源约定原文，判定“真违规 / 检查有误”；有误的作废、不再执行，界面以删除线展示理由</td></tr>
+        <tr><td>证据化评审</td><td>HTML 先转正文再评审（不再截断在样式里）；文件名与格式交给规则；无证据的阻断降为建议并显示“已忽略 N 条”</td></tr>
+        <tr><td>修复提示</td><td>明确“不要为了通过检查而违背约定”，冲突时保持正确做法并说明</td></tr>
+      </table></div>
+    </div>
+    <div class="col" style="flex:.85">
+      <div class="card case"><h4>案例：真实冒烟中的“万元 vs 元”</h4>
+        <p><span class="bad">✗ 修复前</span>：约定“金额用万元”，规划器生成“报告不使用元”的检查 → 两轮修复后执行者把“万元”改成“万” → 评审又判违反约定 → 失败。复盘产出 4 条“全文清零‘元’字”之类的坏经验——<b>按设计全部落在“待确认”，没有生效</b>。</p>
+        <p style="margin-top:.6cqw"><span class="good">✓ 修复后</span>：同类检查在规划阶段被矛盾检测拦下；评审幻觉（“文件名不符”）因找不到证据被降级。</p>
+      </div>
+      <div class="card"><h4>为什么这是难点</h4><p>自我改进的系统里，裁判的误差会被优化过程放大（Goodhart）。先保证裁判和人的约定一致，再让 Agent 去“优化”通过率。</p></div>
+    </div>
+  </div>
+  <div class="source">SearchAgent：门控奖励 —— 底线是乘法不是加法、先对齐裁判 · 本版：检查分层 + 仲裁 + 证据核验，记录见 trace 中 kind=check 的 revise 事件</div>
+</div></section>
+
+<!-- 14 RSI 闭环 -->
+<section class="page"><div class="paper">
+  <h2 class="heading">检查对齐 ② 沉淀门禁：只把“验证过的”变成长期经验</h2>
+  <p class="sub">复盘 · 沉淀 · 复用 · server/task/pipeline.ts: reflect()</p>
+  <div class="flow">
+    <div class="n"><b>执行</b>真实工具调用与产物</div><div class="a">›</div>
+    <div class="n"><b>检查</b>硬 / 软 / 评审，结果入记录</div><div class="a">›</div>
+    <div class="n k"><b>复盘</b>只读执行记录：出错、修订、修复、用户纠正</div><div class="a">›</div>
+    <div class="n k"><b>沉淀</b>按门禁写入记忆或技能试用版</div><div class="a">›</div>
+    <div class="n"><b>复用</b>下次召回 / 新版本技能；效果回写记账</div>
+  </div>
+  <div class="row grow" style="margin-top:1.3cqw">
+    <div class="tbl" style="flex:1.2"><table>
+      <tr><th style="width:30%">情形</th><th>结果</th></tr>
+      <tr><td>出错 → 换方法 → 后续步骤 / 检查通过</td><td>经验<b>已验证</b>：记忆直接生效（置信 0.65）；技能类经验生成试用版</td></tr>
+      <tr><td>任务最终失败</td><td>只记<b>待确认</b>，绝不改技能（避免把失败固化）</td></tr>
+      <tr><td>与用户明确说过的冲突</td><td>不覆盖，待确认，等用户裁决</td></tr>
+      <tr><td>另一次独立任务得出同一条</td><td>待确认 → 生效（两次独立证据）</td></tr>
+      <tr><td>生效后用到它的任务连续失败</td><td>自动降级为待确认（effect 记账）</td></tr>
+      <tr><td>技能试用版</td><td>2 次不差于基线 → 转正；任一失败 → 回退</td></tr>
+    </table></div>
+    <div class="col" style="flex:.9">
+      <div class="card"><h4>怎么衡量“变好”</h4><p>全部来自执行记录，按任务先后分前一半 / 后一半对比：<b>成功率、首次通过率、平均修复轮数、出错调用、用户介入、重复纠错、完成时间</b>。工作台「改进」页逐任务可点回原始记录。</p></div>
+      <div class="card"><h4>可追溯、可回退</h4><p>每条经验带来源任务与事件编号；每个技能版本带依据任务与 diff；记忆有版本链与审计日志，技能有转正 / 回退 / 固定。</p></div>
+    </div>
+  </div>
+  <div class="source">LoopForge：可重复 LOOP + 人批准 · PlanWeave：每次运行留痕、审查后再合入 · 上一版方案 docs/tech/2026-12-02-rsi.md 的 L1/L2 本版落地</div>
+</div></section>
+
+<!-- 15 PART 05 -->
+<section class="page"><div class="paper"><div class="part">
+  <div class="numeral">05</div>
+  <div class="part-name"><div class="p">PART 05</div><h2>产品与验收</h2><div class="d">普通用户也能放心交给它，也能随时介入</div></div>
+</div></div></section>
+
+<!-- 16 工作台 -->
+<section class="page"><div class="paper">
+  <h2 class="heading">工作台：一眼看清目标、计划、进度、依据与产物</h2>
+  <p class="sub">web/src/views/workbench/ · 工作台 / 任务 / 记忆 / 技能 / 改进</p>
+  <div class="row grow">
+    <div style="flex:1.45"><img class="shot" src="assets/workbench-task.png" alt="任务页截图"><div class="cap">任务页（真实验收任务）：流程条 · 目标与计划 · 执行时间线 · 产物 / 技能 / 记忆 / 学到了什么 / 指标</div></div>
+    <div style="flex:1" class="col">
+      <ul class="sq">
+        <li><b>目标与计划：</b>大纲卡片显示目标、约束（[M#] 可点到记忆）、步骤状态与判据；修订历史折叠在卡片底部。</li>
+        <li><b>正在做什么：</b>流程条标出当前阶段；时间线按步骤缩进，工具调用默认一行、点开看命令与输出，Revise 块黄色高亮。</li>
+        <li><b>用了哪些记忆：</b>右栏列出每条记忆的范围、内容和“为什么用它”，点开看来源原话与版本链。</li>
+        <li><b>产物：</b>右栏直接预览 / 下载；HTML 隔离渲染，CSV 渲染为表。</li>
+        <li><b>失败时：</b>顶部红框写明在哪一步失败、保留了哪些文件，一键“从失败处继续”，或在底部补充说明后继续。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="source">Multica 工作台概览（看板 + 右侧详情）· LoopForge 前端约定（产物抽屉、状态只用于真实状态）</div>
+</div></section>
+
+<!-- 17 验收 -->
+<section class="page"><div class="paper">
+  <h2 class="heading">真实验收：一条贴近日常工作的完整链路</h2>
+  <p class="sub">gpt-5.5 · 本机 Seatbelt 沙箱 · 第 3 轮 · 原始记录 examples/acceptance/records/ · 驱动脚本 examples/acceptance/run.mjs</p>
+  <div class="tbl grow"><table id="acc-table">
+    <tr><th style="width:12%">步骤</th><th style="width:30%">做了什么</th><th>结果（来自执行记录）</th></tr>
+    <tr><td>s1 会话 1</td><td>只说约定：“Q4销售复盘的报告金额用万元 1 位小数、文件名 YYYYMMDD-主题.html、先三条结论再图表”</td><td>分诊判为“记忆”，12s 写入 M#1~M#3（带原话引用），不执行任何工具</td></tr>
+    <tr><td>s2 会话 2（新）</td><td>上传 170 行脏数据（千分位、¥、空值、两种日期、重复单）要复盘报告</td><td>找回 M#1~3 并写进大纲约束与 3 条记忆派生检查；data-report v1；计划修订 3 次（行数不一致、日期格式漏解析）；修复 2 轮后 21/21 检查通过；交付 HTML + 汇总 CSV</td></tr>
+    <tr><td>s3 纠正</td><td>“销售人员排名只放前 5 名，其余合并为其他，以后都这样”</td><td>写入 M#4（并入同一项目范围）；同一会话同一工作区续做，约 1.5 分钟改完，21/21 通过；复盘生成 data-report v2 进入试用（4 条经验）</td></tr>
+    <tr><td>s4 中断恢复</td><td>讲义 → 学习笔记 + 10 道自测题 + 两周复习计划；执行中途注入“叫停”</td><td>停在 execute，s1、s2 已完成被保留；“从失败处继续”后 17/17 检查一次通过，交付 Markdown 笔记</td></tr>
+    <tr><td>s5 会话 3（新）</td><td>同项目：给渠道经理出按渠道分析的报告</td><td>找回 M#1~M#4（M#4 标注“本项目约定，始终适用”）；使用 data-report v2：v2 经验“结论与首图之间不插指标卡”出现在大纲约束里；修复 1 轮（s2 为 2 轮），7m25s（s2 为 11m59s）</td></tr>
+    <tr><td>s6 简单</td><td>“597.1 万元按 7.12 折合多少万美元”</td><td>分诊为简单：不列大纲、不跑检查，9 秒直接作答</td></tr>
+    <tr><td>回放复现</td><td>对 s2/s4/s5 只用执行记录在新工作区重放（不调模型）</td><td>共 50 步写文件 / 命令，5 个产物 sha256 全部一致，退出码全部与原记录一致</td></tr>
+  </table></div>
+  <div class="source">每行都能在工作台打开对应任务，逐条查看计划、工具调用、检查与产物</div>
+</div></section>
+
+<!-- 验收三轮 -->
+<section class="page"><div class="paper">
+  <h2 class="heading">验收不是一次跑通：三轮真实运行，暴露并修掉 8 个系统缺陷</h2>
+  <p class="sub">同一份脚本、同一份数据、全新环境各跑一遍 · examples/acceptance/records-run1 / records-run2 / records</p>
+  <div class="tbl grow"><table>
+    <tr><th style="width:9%">轮次</th><th style="width:21%">结果</th><th>暴露的问题（执行记录里的直接证据）</th><th style="width:30%">修复</th></tr>
+    <tr><td>第 1 轮</td><td>s2 失败（纠正后完成）、s5 失败；s4、s6 通过</td><td>① 规划器把正则写成 /万元/，被当成字面斜杠，检查永不通过 ② 仲裁员把执行者自述当证据作废了正确检查 ③ 评审每轮提出新阻断，最后因四舍五入差 0.1 万元判失败 ④ 纠正记到“Q4销售复盘报告”，与原项目范围分裂，s5 未召回</td><td>正则字面量兼容；仲裁只限 not_contains / command，自述不算证据；复核只看上轮阻断 + 舍入容差；项目名归一</td></tr>
+    <tr><td>第 2 轮</td><td>s2/s3、s4 失败；s5 通过但未召回纠正</td><td>⑤ 规划器的检查（如要求 &lt;section id="conclusions"&gt;、“自测题 10 道”脚本）对执行者不可见，修复提示只有“缺少于 xx.html”，连续 3 轮同一失败 ⑥ not_contains 默认忽略大小写，None 误中 display:none ⑦ 模型认为“排名约定与渠道分析无关”把项目约定过滤掉 ⑧ 检查脚本用 python（本机只有 python3）</td><td>检查规格原文公开给执行者，修复提示附正则 / 命令；not_contains 区分大小写；本项目约定不受相关性过滤；规划提示限定 python3、只测可观察结果</td></tr>
+    <tr><td>第 3 轮</td><td><b>5 个任务全部交付</b>，21/21、17/17、21/21 检查通过</td><td colspan="2">跨会话召回 4/4 条约定（含用户纠正）；中断后恢复一次通过；s5 使用复盘生成的 v2；3 个任务回放产物哈希 5/5 一致</td></tr>
+  </table></div>
+  <div class="strip pale" style="margin-top:1.2cqw">这 8 个缺陷由我们（开发者）修代码，不是 Agent 自我改进；它们恰好都是“裁判不准 / 信息不透明 / 记忆分裂”——正是 RSI 系统最需要防住的失效方式</div>
+  <div class="source">每一条都能在对应轮次的 records/*.json 中按 events 的 check / revise / memory 事件复核 · 回归测试见 test/task.test.ts</div>
+</div></section>
+
+<!-- 18 三个案例 -->
+<section class="page"><div class="paper">
+  <h2 class="heading">三个验证：跨会话记忆、失败恢复、经验复用</h2>
+  <p class="sub">验收 · 案例</p>
+  <div class="g3 grow" id="cases">
+    <div class="card case"><h4>案例一　跨会话记忆生效</h4><p>会话 1 只说了三条约定。会话 2、会话 3 都是新进程、新会话：召回理由写明“请求提到项目「Q4销售复盘」”；约定逐条变成大纲约束 [M#] 和自动检查（文件名正则、万元、结论在前）。s3 的纠正写入 M#4，并入同一项目范围；s5 召回时标注“本项目约定，始终适用”，大纲里出现“销售人员排名只显示前 5 名”。</p></div>
+    <div class="card case"><h4>案例二　失败后定位与恢复</h4><p><b>注入中断</b>（s4）：状态 stopped、阶段 execute，已完成的 s1/s2 保留；重试在同一会话、同一工作区继续，17/17 一次通过。<b>真实失败</b>（第 1 轮 s2）：修复 2 轮仍未过评审，任务失败但 2 个产物保留、失败点写明；用户补充后在原工作区续做成功。每次失败都能在时间线精确到哪一步、哪条检查、哪段命中原文。</p></div>
+    <div class="card case"><h4>案例三　沉淀的经验帮助后续任务</h4><p>s2/s3 复盘只读执行记录，提炼 4 条做法经验 → data-report v2（试用）。s5 使用 v2：经验“三条结论与首图之间不插指标卡”直接成为大纲约束；修复轮数 2 → 1，耗时 11m59s → 7m25s。v2 还需 1 次试用才转正——<b>样本仅 1 次，只能说明方向，不能宣称显著提升</b>。</p></div>
+  </div>
+  <div class="source">records/*.json：task（快照）+ events（执行记录）</div>
+</div></section>
+
+<!-- 19 下一步 -->
+<section class="page"><div class="paper">
+  <h2 class="heading">下一步：从“单人闭环”到“可度量的长期进化”</h2>
+  <p class="sub">已知局限 · 下一步</p>
+  <div class="g2 grow">
+    <div class="col">
+      <div class="card"><h4>已知局限（如实）</h4><p>· 改进指标样本少（第 3 轮 4 个执行类任务），前后对比只能说明方向；data-report v2 还差 1 次试用才转正；<br>· 复杂任务仍偏慢（报告类 7~12 分钟、百万级输入 token），主要耗在逐步汇报与多轮自查；<br>· 记忆检索是二元组 + 模型过滤，没有向量召回，长尾语义问题可能漏；<br>· 技能门禁用“后续真实任务”做试用，没有离线回归集，试用期内有一定风险；<br>· macOS Seatbelt 无法改写路径，脚本里硬编码 /workspace 会失败（技能里已写明用相对路径）。</p></div>
+    </div>
+    <div class="col">
+      <div class="card"><h4>下一步</h4><p>· 把验收通过的任务自动沉淀为技能回归用例，试用版先离线回放再上线；<br>· 记忆引入本地嵌入做混合召回，保持数据只在本机；<br>· 经验的“效果归因”：比较用 / 不用某条经验的任务指标；<br>· 团队场景下按发起人限定记忆范围（个人痕迹默认只服务本人）。</p></div>
+    </div>
+  </div>
+  <div class="source">设计迭代：docs/design/ · 技术方案：docs/tech/ · 代码：server/task、server/memory/facts.ts、server/skills/registry.ts、web/src/views/workbench</div>
+  <svg class="mountain" viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="M0 30 C120 34 200 18 300 24 S460 36 560 26 700 10 800 20 900 34 1000 16" fill="none" stroke="#f3dc2a" stroke-width="3"/></svg>
+</div></section>
+
+</main>
+</body>
+</html>

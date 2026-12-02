@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q4销售复盘报告</title>
+<style>
+  :root { --blue:#2f6fd6; --green:#2f9e6b; --orange:#e0802e; --red:#c4453a; --ink:#1f2937; --muted:#6b7280; --bg:#f5f7fb; --card:#ffffff; --line:#e5e7eb; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif; line-height:1.55; }
+  .wrap { max-width:1120px; margin:0 auto; padding:28px 24px 48px; }
+  header { background:linear-gradient(135deg,#173b7a,#2f6fd6); color:white; border-radius:18px; padding:30px 34px; box-shadow:0 12px 30px rgba(47,111,214,.18); }
+  h1 { margin:0 0 8px; font-size:30px; letter-spacing:.02em; }
+  .subtitle { margin:0; opacity:.92; font-size:15px; }
+  section { margin-top:22px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; box-shadow:0 6px 18px rgba(31,41,55,.05); }
+  h2 { margin:0 0 14px; font-size:20px; }
+  h3 { margin:0 0 10px; font-size:16px; }
+  .conclusions ol { margin:8px 0 0 22px; padding:0; }
+  .conclusions li { margin:9px 0; }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+  .card { background:#f8fafc; border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .card .label { color:var(--muted); font-size:13px; }
+  .card .value { margin-top:5px; font-size:24px; font-weight:750; }
+  .card .note { margin-top:4px; color:var(--muted); font-size:12px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .chart { border:1px solid var(--line); border-radius:14px; padding:14px; background:#fff; overflow:hidden; }
+  .chart p { margin:8px 2px 0; color:#4b5563; font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#f8fafc; color:#374151; text-align:left; font-weight:700; }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  .tables { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .foot { color:var(--muted); font-size:13px; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:999px; background:#eaf1ff; color:#2457b8; font-size:12px; margin-left:6px; }
+  @media (max-width: 860px) { .cards,.grid,.tables { grid-template-columns:1fr; } header { padding:24px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Q4销售复盘报告</h1>
+  <p class="subtitle">面向区域负责人周一复盘会｜数据来源：q4-sales.csv｜统计范围：2025年10月—12月｜可核验临时口径</p>
+</header>
+
+<section class="conclusions">
+  <h2>核心结论（三条结论）</h2>
+  <ol>
+    <li><strong>结论1：本次复盘目标口径为172条订单明细；当前源文件仅提供170条可核验订单，缺口2条完整订单记录，不能补0或编造。</strong>以下销售额597.3万元、3,887件均为可核验临时会议口径；补齐缺口后需刷新结论。</li>
+    <li><strong>结论2：区域贡献集中在华南，销售额180.9万元、占比30.3%；</strong>华中为当前低位区域，销售额76.5万元，建议会议重点复盘区域打法差异。</li>
+    <li><strong>结论3：直销是第一销售通路，贡献241.1万元；智能门锁 Pro是第一产品，贡献297.7万元；</strong>黄涛个人销售额最高，为141.6万元。</li>
+  </ol>
+</section>
+
+<section>
+  <div class="grid">
+    <div class="chart"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 360' width='100%' style='max-width:720px' role='img' aria-label='Q4 月度销售额趋势'><text x='360.0' y='22' text-anchor='middle' font-size='15' font-weight='600' fill='#222' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>Q4 月度销售额趋势</text><line x1='64' x2='704' y1='304.0' y2='304.0' stroke='#e6e6e6'/><text x='58' y='308.0' text-anchor='end' font-size='11' fill='#777' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>0</text><line x1='64' x2='704' y1='240.0' y2='240.0' stroke='#e6e6e6'/><text x='58' y='244.0' text-anchor='end' font-size='11' fill='#777' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>62</text><line x1='64' x2='704' y1='176.0' y2='176.0' stroke='#e6e6e6'/><text x='58' y='180.0' text-anchor='end' font-size='11' fill='#777' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>125</text><line x1='64' x2='704' y1='112.0' y2='112.0' stroke='#e6e6e6'/><text x='58' y='116.0' text-anchor='end' font-size='11' fill='#777' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>188</text><line x1='64' x2='704' y1='48.0' y2='48.0' stroke='#e6e6e6'/><text x='58' y='52.0' text-anchor='end' font-size='11' fill='#777' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>250</text><text x='64.0' y='322' text-anchor='middle' font-size='11' fill='#555' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>10月</text><text x='384.0' y='322' text-anchor='middle' font-size='11' fill='#555' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>11月</text><text x='704.0' y='322' text-anchor='middle' font-size='11' fill='#555' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>12月</text><polyline fill='none' stroke='#2f6fd6' stroke-width='2.2' points='64.0,114.0 384.0,108.1 704.0,78.2'/><circle cx='64.0' cy='114.0' r='3' fill='#2f6fd6'><title>销售额 10月：185.5万元</title></circle><circle cx='384.0' cy='108.1' r='3' fill='#2f6fd6'><title>销售额 11月：191.3万元</title></circle><circle cx='704.0' cy='78.2' r='3' fill='#2f6fd6'><title>销售额 12月：220.5万元</title></circle><rect x='64' y='30' width='12' height='4' fill='#2f6fd6'/><text x='80' y='35' font-size='11' fill='#444' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>销售额</text><text x='704' y='35' text-anchor='end' font-size='11' fill='#777' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>单位：万元</text></svg><p>看到了什么：12月为Q4峰值（220.5万元），10月最低（185.5万元），月度节奏需要结合促销与区域动作复盘。</p></div>
+    <div class="chart"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 360' width='100%' style='max-width:720px' role='img' aria-label='区域销售额对比'><text x='360.0' y='22' text-anchor='middle' font-size='15' font-weight='600' fill='#222' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>区域销售额对比</text><line x1='64' x2='704' y1='304.0' y2='304.0' stroke='#e6e6e6'/><text x='58' y='308.0' text-anchor='end' font-size='11' fill='#777' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>0</text><line x1='64' x2='704' y1='238.0' y2='238.0' stroke='#e6e6e6'/><text x='58' y='242.0' text-anchor='end' font-size='11' fill='#777' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>50</text><line x1='64' x2='704' y1='172.0' y2='172.0' stroke='#e6e6e6'/><text x='58' y='176.0' text-anchor='end' font-size='11' fill='#777' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>100</text><line x1='64' x2='704' y1='106.0' y2='106.0' stroke='#e6e6e6'/><text x='58' y='110.0' text-anchor='end' font-size='11' fill='#777' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>150</text><line x1='64' x2='704' y1='40.0' y2='40.0' stroke='#e6e6e6'/><text x='58' y='44.0' text-anchor='end' font-size='11' fill='#777' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>200</text><rect x='104.0' y='65.2' width='48.0' height='238.8' rx='3' fill='#2f6fd6'><title>华南：180.9万元</title></rect><text x='128.0' y='60.2' text-anchor='middle' font-size='11' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>180.9</text><text x='128.0' y='322.0' text-anchor='middle' font-size='11' fill='#555' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>华南</text><rect x='232.0' y='133.6' width='48.0' height='170.4' rx='3' fill='#2f6fd6'><title>华北：129.1万元</title></rect><text x='256.0' y='128.6' text-anchor='middle' font-size='11' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>129.1</text><text x='256.0' y='322.0' text-anchor='middle' font-size='11' fill='#555' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>华北</text><rect x='360.0' y='155.5' width='48.0' height='148.5' rx='3' fill='#2f6fd6'><title>华东：112.5万元</title></rect><text x='384.0' y='150.5' text-anchor='middle' font-size='11' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>112.5</text><text x='384.0' y='322.0' text-anchor='middle' font-size='11' fill='#555' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>华东</text><rect x='488.0' y='174.4' width='48.0' height='129.6' rx='3' fill='#2f6fd6'><title>西南：98.2万元</title></rect><text x='512.0' y='169.4' text-anchor='middle' font-size='11' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>98.2</text><text x='512.0' y='322.0' text-anchor='middle' font-size='11' fill='#555' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>西南</text><rect x='616.0' y='203.0' width='48.0' height='101.0' rx='3' fill='#2f6fd6'><title>华中：76.5万元</title></rect><text x='640.0' y='198.0' text-anchor='middle' font-size='11' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>76.5</text><text x='640.0' y='322.0' text-anchor='middle' font-size='11' fill='#555' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>华中</text><text x='64' y='32' font-size='11' fill='#777' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>单位：万元</text><line x1='64' x2='704' y1='304.0' y2='304.0' stroke='#999'/></svg><p>看到了什么：华南领先，华中承压；区域负责人可重点比较头部区域的销售通路结构和产品组合。</p></div>
+    <div class="chart"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 320' width='100%' style='max-width:520px' role='img' aria-label='销售通路贡献占比'><text x='260.0' y='22' text-anchor='middle' font-size='15' font-weight='600' fill='#222' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>销售通路贡献占比</text><path d='M160,170.0 L160.0,50.0 A120,120 0 0 1 228.3,268.7 Z' fill='#2f6fd6' stroke='#fff'><title>直销：40.4%</title></path><rect x='310' y='50' width='12' height='12' fill='#2f6fd6'/><text x='328' y='60' font-size='12' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>直销 40.4%</text><path d='M160,170.0 L228.3,268.7 A120,120 0 0 1 41.4,188.1 Z' fill='#e0802e' stroke='#fff'><title>经销：32.2%</title></path><rect x='310' y='72' width='12' height='12' fill='#e0802e'/><text x='328' y='82' font-size='12' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>经销 32.2%</text><path d='M160,170.0 L41.4,188.1 A120,120 0 0 1 160.0,50.0 Z' fill='#2f9e6b' stroke='#fff'><title>线上：27.4%</title></path><rect x='310' y='94' width='12' height='12' fill='#2f9e6b'/><text x='328' y='104' font-size='12' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>线上 27.4%</text></svg><p>看到了什么：直销贡献最高，占40.4%；销售通路投入与转化效率是会议重点。</p></div>
+    <div class="chart"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 196' width='100%' style='max-width:720px' role='img' aria-label='产品销售额贡献'><text x='360.0' y='22' text-anchor='middle' font-size='15' font-weight='600' fill='#222' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>产品销售额贡献</text><text x='142' y='57' text-anchor='end' font-size='12' fill='#444' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>智能门锁 Pro</text><rect x='150' y='45' width='500.0' height='18' rx='3' fill='#2f6fd6'><title>智能门锁 Pro：297.7万元</title></rect><text x='656.0' y='57' font-size='11' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>297.7万元</text><text x='142' y='85' text-anchor='end' font-size='12' fill='#444' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>智能门锁 S3</text><rect x='150' y='73' width='300.0' height='18' rx='3' fill='#2f6fd6'><title>智能门锁 S3：178.6万元</title></rect><text x='456.0' y='85' font-size='11' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>178.6万元</text><text x='142' y='113' text-anchor='end' font-size='12' fill='#444' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>猫眼摄像头</text><rect x='150' y='101' width='102.8' height='18' rx='3' fill='#2f6fd6'><title>猫眼摄像头：61.2万元</title></rect><text x='258.8' y='113' font-size='11' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>61.2万元</text><text x='142' y='141' text-anchor='end' font-size='12' fill='#444' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>安装服务包</text><rect x='150' y='129' width='56.3' height='18' rx='3' fill='#2f6fd6'><title>安装服务包：33.5万元</title></rect><text x='212.3' y='141' font-size='11' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>33.5万元</text><text x='142' y='169' text-anchor='end' font-size='12' fill='#444' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>网关 Mini</text><rect x='150' y='157' width='44.3' height='18' rx='3' fill='#2f6fd6'><title>网关 Mini：26.4万元</title></rect><text x='200.3' y='169' font-size='11' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>26.4万元</text></svg><p>看到了什么：智能门锁 Pro贡献最高，占49.8%；产品结构可用于指导下季度备货与主推策略。</p></div>
+    <div class="chart"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 224' width='100%' style='max-width:720px' role='img' aria-label='销售人员销售额排行（前5名+其他）'><text x='360.0' y='22' text-anchor='middle' font-size='15' font-weight='600' fill='#222' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>销售人员销售额排行（前5名+其他）</text><text x='142' y='57' text-anchor='end' font-size='12' fill='#444' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>黄涛</text><rect x='150' y='45' width='500.0' height='18' rx='3' fill='#2f6fd6'><title>黄涛：141.6万元</title></rect><text x='656.0' y='57' font-size='11' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>141.6万元</text><text x='142' y='85' text-anchor='end' font-size='12' fill='#444' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>杨帆</text><rect x='150' y='73' width='346.8' height='18' rx='3' fill='#2f6fd6'><title>杨帆：98.2万元</title></rect><text x='502.8' y='85' font-size='11' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>98.2万元</text><text x='142' y='113' text-anchor='end' font-size='12' fill='#444' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>赵敏</text><rect x='150' y='101' width='318.5' height='18' rx='3' fill='#2f6fd6'><title>赵敏：90.2万元</title></rect><text x='474.5' y='113' font-size='11' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>90.2万元</text><text x='142' y='141' text-anchor='end' font-size='12' fill='#444' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>周婷</text><rect x='150' y='129' width='270.1' height='18' rx='3' fill='#2f6fd6'><title>周婷：76.5万元</title></rect><text x='426.1' y='141' font-size='11' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>76.5万元</text><text x='142' y='169' text-anchor='end' font-size='12' fill='#444' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>王磊</text><rect x='150' y='157' width='226.3' height='18' rx='3' fill='#2f6fd6'><title>王磊：64.1万元</title></rect><text x='382.3' y='169' font-size='11' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>64.1万元</text><text x='142' y='197' text-anchor='end' font-size='12' fill='#444' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>其他</text><rect x='150' y='185' width='447.4' height='18' rx='3' fill='#2f6fd6'><title>其他：126.7万元</title></rect><text x='603.4' y='197' font-size='11' fill='#333' font-family='-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif'>126.7万元</text></svg><p>看到了什么：销售人员排名按项目约定只展示前5名，其余合并为“其他”；黄涛排名第一，建议拆解其高成交区域、销售通路与产品打法，形成可复制动作。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>关键指标卡</h2>
+  <div class="cards">
+    <div class="card"><div class="label">Q4销售额</div><div class="value">597.3万元</div><div class="note">统一以万元展示，保留1位小数</div></div>
+    <div class="card"><div class="label">可核验订单 / 目标订单</div><div class="value">170/172单</div><div class="note">缺口2条完整订单记录；可核验合计3,887件</div></div>
+    <div class="card"><div class="label">最高月份</div><div class="value">12月</div><div class="note">销售额220.5万元</div></div>
+    <div class="card"><div class="label">12月较10月</div><div class="value">18.9%</div><div class="note">10月185.5万元，12月220.5万元</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>汇总表摘录 <span class="tag">完整来源见CSV汇总表</span></h2>
+  <div class="tables">
+    <div>
+      <h3>月度汇总</h3>
+      <table><thead><tr><th>月份</th><th class="num">订单数</th><th class="num">数量</th><th class="num">金额</th><th class="num">占比</th><th class="num">金额缺失</th></tr></thead><tbody><tr><td>10月</td><td class="num">63</td><td class="num">1460</td><td class="num">185.5万元</td><td class="num">31.1%</td><td class="num">0</td></tr>
+<tr><td>11月</td><td class="num">49</td><td class="num">1110</td><td class="num">191.3万元</td><td class="num">32.0%</td><td class="num">1</td></tr>
+<tr><td>12月</td><td class="num">58</td><td class="num">1317</td><td class="num">220.5万元</td><td class="num">36.9%</td><td class="num">1</td></tr></tbody></table>
+    </div>
+    <div>
+      <h3>区域汇总</h3>
+      <table><thead><tr><th>区域</th><th class="num">订单数</th><th class="num">数量</th><th class="num">金额</th><th class="num">占比</th><th class="num">金额缺失</th></tr></thead><tbody><tr><td>华南</td><td class="num">49</td><td class="num">1147</td><td class="num">180.9万元</td><td class="num">30.3%</td><td class="num">0</td></tr>
+<tr><td>华北</td><td class="num">35</td><td class="num">730</td><td class="num">129.1万元</td><td class="num">21.6%</td><td class="num">1</td></tr>
+<tr><td>华东</td><td class="num">37</td><td class="num">780</td><td class="num">112.5万元</td><td class="num">18.8%</td><td class="num">1</td></tr>
+<tr><td>西南</td><td class="num">24</td><td class="num">628</td><td class="num">98.2万元</td><td class="num">16.4%</td><td class="num">0</td></tr>
+<tr><td>华中</td><td class="num">25</td><td class="num">602</td><td class="num">76.5万元</td><td class="num">12.8%</td><td class="num">0</td></tr></tbody></table>
+    </div>
+    <div>
+      <h3>销售通路汇总</h3>
+      <table><thead><tr><th>销售通路</th><th class="num">订单数</th><th class="num">数量</th><th class="num">金额</th><th class="num">占比</th><th class="num">金额缺失</th></tr></thead><tbody><tr><td>直销</td><td class="num">57</td><td class="num">1348</td><td class="num">241.1万元</td><td class="num">40.4%</td><td class="num">1</td></tr>
+<tr><td>经销</td><td class="num">57</td><td class="num">1224</td><td class="num">192.5万元</td><td class="num">32.2%</td><td class="num">1</td></tr>
+<tr><td>线上</td><td class="num">56</td><td class="num">1315</td><td class="num">163.7万元</td><td class="num">27.4%</td><td class="num">0</td></tr></tbody></table>
+    </div>
+    <div>
+      <h3>产品汇总</h3>
+      <table><thead><tr><th>产品</th><th class="num">订单数</th><th class="num">数量</th><th class="num">金额</th><th class="num">占比</th><th class="num">金额缺失</th></tr></thead><tbody><tr><td>智能门锁 Pro</td><td class="num">35</td><td class="num">761</td><td class="num">297.7万元</td><td class="num">49.8%</td><td class="num">2</td></tr>
+<tr><td>智能门锁 S3</td><td class="num">30</td><td class="num">644</td><td class="num">178.6万元</td><td class="num">29.9%</td><td class="num">0</td></tr>
+<tr><td>猫眼摄像头</td><td class="num">38</td><td class="num">700</td><td class="num">61.2万元</td><td class="num">10.2%</td><td class="num">0</td></tr>
+<tr><td>安装服务包</td><td class="num">34</td><td class="num">1109</td><td class="num">33.5万元</td><td class="num">5.6%</td><td class="num">0</td></tr>
+<tr><td>网关 Mini</td><td class="num">33</td><td class="num">673</td><td class="num">26.4万元</td><td class="num">4.4%</td><td class="num">0</td></tr></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>会议建议</h2>
+  <ul>
+    <li><strong>区域负责人重点讨论：</strong>华南的领先动作能否复制到华中，尤其是销售通路打法、重点产品覆盖和销售节奏。</li>
+    <li><strong>销售通路侧重点：</strong>围绕直销沉淀高转化动作，同时检查其他通路是否存在单均销售额（万元）或产品组合偏弱问题。</li>
+    <li><strong>产品侧重点：</strong>智能门锁 Pro作为Q4主力品类，应结合库存、毛利和安装交付能力评估下季度资源倾斜。</li>
+    <li><strong>数据动作：</strong>会前补齐金额缺失订单（SO25123（第25行）、SO25204（第106行）），避免影响区域奖金、通路核算或销售个人复盘。</li>
+  </ul>
+</section>
+
+<section class="foot">
+  <h2>数据说明</h2>
+  <p><strong>来源文件与目标口径：</strong>/workspace/inputs/q4-sales.csv；任务输入说明标注为172行订单明细，本报告按“目标172条、可核验170条、缺口2条待补”的一致口径披露。实际源文件只能读取171行（含表头）、170条订单明细；缺口2条完整订单记录未出现在文件中，金额与数量影响未知，不能静默补0或编造，因此本版所有金额/数量结论均标注为可核验临时会议口径，补齐后需刷新。</p>
+  <p><strong>清洗规则：</strong>金额字段去除“¥”、半角/全角千分位逗号和空格后转为数字；日期兼容YYYY-MM-DD与YYYY/MM/DD；金额统一换算为万元并保留1位小数。</p>
+  <p><strong>统计口径：</strong>订单数与数量包含当前源文件内全部170条可核验明细；金额、金额占比、单均销售额（万元/单）仅纳入168条金额有效订单。另有金额缺失2条：SO25123（第25行）、SO25204（第106行）。</p>
+  <p><strong>配套文件：</strong>20261202-Q4销售复盘汇总.csv，报告中的关键指标、区域/销售通路/产品/人员（月度人员排名按前5名+其他）/月度数字均可在该汇总表中追溯。</p>
+</section>
+</div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+{
+ "facts": [
+  {
+   "id": 1,
+   "kind": "convention",
+   "scope": "project:Q4销售复盘",
+   "subject": "金额单位",
+   "content": "该项目的报告中金额统一使用万元，并保留1位小数。",
+   "status": "active",
+   "confidence": 0.9,
+   "source": "user",
+   "evidence": "{\"taskId\":\"t_261202_1da057\",\"sessionId\":\"20261202-d642e361\",\"quote\":\"金额统一用万元、保留 1 位小数\"}",
+   "supersedes": null,
+   "superseded_by": null,
+   "valid_until": null,
+   "use_count": 3,
+   "success_count": 4,
+   "fail_count": 0,
+   "repeat_count": 0,
+   "last_used": 1796203947349,
+   "created_at": 1796202557135,
+   "updated_at": 1796202557135
+  },
+  {
+   "id": 2,
+   "kind": "convention",
+   "scope": "project:Q4销售复盘",
+   "subject": "文件命名",
+   "content": "该项目的报告文件命名格式为 YYYYMMDD-主题.html。",
+   "status": "active",
+   "confidence": 0.9,
+   "source": "user",
+   "evidence": "{\"taskId\":\"t_261202_1da057\",\"sessionId\":\"20261202-d642e361\",\"quote\":\"报告文件命名为 YYYYMMDD-主题.html\"}",
+   "supersedes": null,
+   "superseded_by": null,
+   "valid_until": null,
+   "use_count": 2,
+   "success_count": 3,
+   "fail_count": 0,
+   "repeat_count": 0,
+   "last_used": 1796203501498,
+   "created_at": 1796202561331,
+   "updated_at": 1796202561331
+  },
+  {
+   "id": 3,
+   "kind": "convention",
+   "scope": "project:Q4销售复盘",
+   "subject": "报告结构",
+   "content": "该项目的报告开头先写三条结论，再放图表。",
+   "status": "active",
+   "confidence": 0.9,
+   "source": "user",
+   "evidence": "{\"taskId\":\"t_261202_1da057\",\"sessionId\":\"20261202-d642e361\",\"quote\":\"开头先写三条结论，再放图表\"}",
+   "supersedes": null,
+   "superseded_by": null,
+   "valid_until": null,
+   "use_count": 2,
+   "success_count": 3,
+   "fail_count": 0,
+   "repeat_count": 0,
+   "last_used": 1796203501498,
+   "created_at": 1796202564522,
+   "updated_at": 1796202564522
+  },
+  {
+   "id": 4,
+   "kind": "convention",
+   "scope": "project:Q4销售复盘",
+   "subject": "销售排名展示",
+   "content": "以后这个项目的报告中，销售人员排名只显示前 5 名，其余合并为“其他”。",
+   "status": "active",
+   "confidence": 1,
+   "source": "correction",
+   "evidence": "{\"taskId\":\"t_261202_8a5d5f\",\"sessionId\":\"20261202-41998874\",\"quote\":\"销售人员排名只放前 5 名就行，其余合并为“其他”。以后这个项目的报告都这样。\"}",
+   "supersedes": null,
+   "superseded_by": null,
+   "valid_until": null,
+   "use_count": 1,
+   "success_count": 1,
+   "fail_count": 0,
+   "repeat_count": 1,
+   "last_used": 1796203501498,
+   "created_at": 1796203217656,
+   "updated_at": 1796203226155
+  }
+ ],
+ "log": [
+  {
+   "id": 1,
+   "fact_id": 1,
+   "ts": 1796202557136,
+   "action": "created",
+   "actor": "user",
+   "detail": "{\"status\":\"active\",\"taskId\":\"t_261202_1da057\"}"
+  },
+  {
+   "id": 2,
+   "fact_id": 2,
+   "ts": 1796202561332,
+   "action": "created",
+   "actor": "user",
+   "detail": "{\"status\":\"active\",\"taskId\":\"t_261202_1da057\"}"
+  },
+  {
+   "id": 3,
+   "fact_id": 3,
+   "ts": 1796202564522,
+   "action": "created",
+   "actor": "user",
+   "detail": "{\"status\":\"active\",\"taskId\":\"t_261202_1da057\"}"
+  },
+  {
+   "id": 4,
+   "fact_id": 4,
+   "ts": 1796203217657,
+   "action": "created",
+   "actor": "correction",
+   "detail": "{\"status\":\"active\",\"taskId\":\"t_261202_8a5d5f\"}"
+  },
+  {
+   "id": 5,
+   "fact_id": 4,
+   "ts": 1796203226155,
+   "action": "reinforced",
+   "actor": "user",
+   "detail": "{\"reason\":\"两条记忆都在说Q4销售复盘项目的销售排名只显示前5名，其余合并为“其他”。\",\"taskId\":\"t_261202_8a5d5f\"}"
+  }
+ ]
+}

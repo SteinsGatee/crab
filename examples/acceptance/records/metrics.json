@@ -1,0 +1,250 @@
+{
+  "overall": {
+    "tasks": 4,
+    "successRate": 1,
+    "firstPassRate": 0.5,
+    "avgRepairs": 0.75,
+    "avgToolErrors": 0,
+    "avgInterventions": 0.5,
+    "repeatCorrections": 0,
+    "avgDurationMs": 341016.5,
+    "avgMemoriesUsed": 2
+  },
+  "earlier": {
+    "tasks": 2,
+    "successRate": 1,
+    "firstPassRate": 0.5,
+    "avgRepairs": 1,
+    "avgToolErrors": 0,
+    "avgInterventions": 1,
+    "repeatCorrections": 0,
+    "avgDurationMs": 455054.5,
+    "avgMemoriesUsed": 1.5
+  },
+  "later": {
+    "tasks": 2,
+    "successRate": 1,
+    "firstPassRate": 0.5,
+    "avgRepairs": 0.5,
+    "avgToolErrors": 0,
+    "avgInterventions": 0,
+    "repeatCorrections": 0,
+    "avgDurationMs": 226978.5,
+    "avgMemoriesUsed": 2.5
+  },
+  "series": [
+    {
+      "i": 1,
+      "id": "t_261202_8a5d5f",
+      "title": "Q4销售复盘报告",
+      "skill": "data-report",
+      "version": 1,
+      "ok": true,
+      "firstPass": false,
+      "repairs": 2,
+      "toolErrors": 0,
+      "interventions": 1,
+      "durationMs": 719090,
+      "memories": 3,
+      "createdAt": 1796202579686
+    },
+    {
+      "i": 2,
+      "id": "t_261202_d6270f",
+      "title": "假设检验学习笔记",
+      "skill": "study-notes",
+      "version": 1,
+      "ok": true,
+      "firstPass": true,
+      "repairs": 0,
+      "toolErrors": 0,
+      "interventions": 1,
+      "durationMs": 191019,
+      "memories": 0,
+      "createdAt": 1796203306747
+    },
+    {
+      "i": 3,
+      "id": "t_261202_20c739",
+      "title": "渠道销售报告",
+      "skill": "data-report",
+      "version": 2,
+      "ok": true,
+      "firstPass": false,
+      "repairs": 1,
+      "toolErrors": 0,
+      "interventions": 0,
+      "durationMs": 445073,
+      "memories": 4,
+      "createdAt": 1796203498141
+    },
+    {
+      "i": 4,
+      "id": "t_261202_2b52d8",
+      "title": "万元换算美元",
+      "skill": null,
+      "version": null,
+      "ok": true,
+      "firstPass": true,
+      "repairs": 0,
+      "toolErrors": 0,
+      "interventions": 0,
+      "durationMs": 8884,
+      "memories": 1,
+      "createdAt": 1796203944425
+    }
+  ],
+  "bySkill": [
+    {
+      "skill": "data-report",
+      "tasks": 2,
+      "successRate": 1,
+      "firstPassRate": 0,
+      "avgRepairs": 1.5,
+      "avgToolErrors": 0,
+      "avgInterventions": 0.5,
+      "repeatCorrections": 0,
+      "avgDurationMs": 582081.5,
+      "avgMemoriesUsed": 3.5
+    },
+    {
+      "skill": "study-notes",
+      "tasks": 1,
+      "successRate": 1,
+      "firstPassRate": 1,
+      "avgRepairs": 0,
+      "avgToolErrors": 0,
+      "avgInterventions": 1,
+      "repeatCorrections": 0,
+      "avgDurationMs": 191019,
+      "avgMemoriesUsed": 0
+    },
+    {
+      "skill": "（通用）",
+      "tasks": 1,
+      "successRate": 1,
+      "firstPassRate": 1,
+      "avgRepairs": 0,
+      "avgToolErrors": 0,
+      "avgInterventions": 0,
+      "repeatCorrections": 0,
+      "avgDurationMs": 8884,
+      "avgMemoriesUsed": 1
+    }
+  ],
+  "memory": {
+    "active": 4,
+    "pending": 0,
+    "superseded": 0,
+    "deleted": 0,
+    "byKind": {
+      "convention": 4
+    },
+    "repeats": 1
+  },
+  "learned": [
+    {
+      "taskId": "t_261202_20c739",
+      "title": "渠道销售报告",
+      "at": 1796203949317,
+      "facts": [],
+      "summary": "这次主要靠两轮修正把数据口径、日期清洗和销售人员分析范围收紧，最终通过了自查与验收。",
+      "skill": {
+        "name": "data-report",
+        "decision": "skipped",
+        "reason": "已有试用中的版本，本次经验暂不生成新版本"
+      }
+    },
+    {
+      "taskId": "t_261202_d6270f",
+      "title": "假设检验学习笔记",
+      "at": 1796203501935,
+      "facts": [],
+      "summary": "这次顺利完成的关键是先确认交付清单，再按“读讲义—搭结构—补题与计划—末尾放答案—脚本自查”的顺序推进。",
+      "skill": {
+        "name": "study-notes",
+        "version": 2,
+        "decision": "trial",
+        "reason": "生成 v2 进入试用（4 条经验）；接下来 2 次任务不差于基线才转正"
+      }
+    },
+    {
+      "taskId": "t_261202_8a5d5f",
+      "title": "Q4销售复盘报告",
+      "at": 1796203311559,
+      "facts": [],
+      "summary": "这次成功的关键是两轮修正都围绕验收阻断项回改：先修结构和单位，再补口径说明并清理图表歧义，最终通过自查。",
+      "skill": {
+        "name": "data-report",
+        "decision": "skipped",
+        "reason": "已有试用中的版本，本次经验暂不生成新版本"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "name": "daily-report",
+      "title": "日报",
+      "active": 1,
+      "stable": 1,
+      "trial": null,
+      "versions": 1
+    },
+    {
+      "name": "data-report",
+      "title": "数据分析报告",
+      "active": 2,
+      "stable": 1,
+      "trial": {
+        "v": 2,
+        "runsLeft": 1,
+        "baseline": {
+          "firstPassRate": 0,
+          "avgRepairs": 2,
+          "runs": 1
+        }
+      },
+      "versions": 2
+    },
+    {
+      "name": "doc-writer",
+      "title": "文档撰写",
+      "active": 1,
+      "stable": 1,
+      "trial": null,
+      "versions": 1
+    },
+    {
+      "name": "study-notes",
+      "title": "学习笔记与自测",
+      "active": 2,
+      "stable": 1,
+      "trial": {
+        "v": 2,
+        "runsLeft": 2,
+        "baseline": {
+          "firstPassRate": 1,
+          "avgRepairs": 0,
+          "runs": 1
+        }
+      },
+      "versions": 2
+    },
+    {
+      "name": "weekly-report",
+      "title": "周报",
+      "active": 1,
+      "stable": 1,
+      "trial": null,
+      "versions": 1
+    },
+    {
+      "name": "work-recall",
+      "title": "工作回溯",
+      "active": 1,
+      "stable": 1,
+      "trial": null,
+      "versions": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Crab",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "24" },
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.12", "installTools": false }
+  },
+  "hostRequirements": { "cpus": 2 },
+  "secrets": {
+    "OPENAI_API_KEY": { "description": "OpenAI API Key（三选一即可）", "documentationUrl": "https://platform.openai.com/api-keys" },
+    "ANTHROPIC_API_KEY": { "description": "Anthropic API Key（三选一即可）", "documentationUrl": "https://console.anthropic.com/settings/keys" },
+    "DEEPSEEK_API_KEY": { "description": "DeepSeek API Key（三选一即可）", "documentationUrl": "https://platform.deepseek.com/api_keys" }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "forwardPorts": [3780],
+  "portsAttributes": { "3780": { "label": "Crab 工作台", "onAutoForward": "silent" } },
+  "customizations": { "codespaces": { "openFiles": [".devcontainer/README.md"] } }
+}

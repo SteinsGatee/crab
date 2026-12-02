@@ -1,6 +1,6 @@
 export type ThemeMode = 'auto' | 'light' | 'dark';
 
-export type NavId = 'main' | 'work' | 'team' | 'sources' | 'settings';
+export type NavId = 'workbench' | 'memory' | 'skills' | 'improve' | 'main' | 'work' | 'team' | 'sources' | 'settings';
 
 export interface ModelInfo {
   id: string;

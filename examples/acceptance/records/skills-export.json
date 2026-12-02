@@ -1,0 +1,182 @@
+{
+ "daily-report": {
+  "state": {
+   "name": "daily-report",
+   "active": 1,
+   "stable": 1,
+   "versions": [
+    {
+     "v": 1,
+     "createdAt": 1796202549890,
+     "source": "builtin",
+     "reason": "初始版本（来自 builtin）",
+     "status": "stable",
+     "hash": "d3cf6ff236115bfd"
+    }
+   ]
+  },
+  "sources": {
+   "1": "---\nname: daily-report\ntitle: 日报\ndescription: 基于当天的工作记忆生成日报（站会 / 日报群）。用户提到“日报 / 今天做了什么 / 站会”时使用。\nicon: clock\ncategory: 工作复盘\ntriggers: [日报, 今天做了什么, 今日总结]\nargs:\n  - name: day\n    label: 日期\n    type: date\n    default: today\n  - name: style\n    label: 风格\n    type: select\n    options: [站会三段式, 详细日报]\n    default: 站会三段式\nprompt: 为 {day} 生成日报，风格：{style}。\n---\n# 日报技能\n\n1. 调用 `memory_collect` 同步最新记忆。\n2. 调用 `memory_timeline`（day）查看当天时间线；需要细节时用 `memory_search`。\n3. 撰写：\n   - **站会三段式**：昨日/今日完成、进行中、阻塞与需要协助，每段不超过 5 条，每条一句话。\n   - **详细日报**：按项目分组，附 `[#编号]` 证据与大致投入时长（可依据应用使用记录估算）。\n4. 调用 `doc_save`（kind=daily，from/to 为当天，skill=daily-report）。\n5. 输出正文。没有记录时直接告诉用户，并建议开启更多采集源。\n"
+  }
+ },
+ "data-report": {
+  "state": {
+   "name": "data-report",
+   "active": 2,
+   "stable": 1,
+   "versions": [
+    {
+     "v": 1,
+     "createdAt": 1796202549892,
+     "source": "builtin",
+     "reason": "初始版本（来自 builtin）",
+     "status": "stable",
+     "hash": "fea98705062db0e6"
+    },
+    {
+     "v": 2,
+     "createdAt": 1796203214046,
+     "parent": 1,
+     "source": "reflection",
+     "reason": "任务 t_261202_8a5d5f 复盘：这次主要返工点集中在口径说明、报告结构和字段命名；后续应先把目标口径说清，再保证结构顺序和单位/标签一致性。",
+     "status": "trial",
+     "hash": "8b64d548a7cc59a8",
+     "evidence": {
+      "taskIds": [
+       "t_261202_8a5d5f"
+      ],
+      "lessons": [
+       "遇到输入说明与实际文件不一致时，先在报告里明确“目标口径/可核验口径/差异原因”，不要只按实际行数直接统计。",
+       "HTML 报告必须严格保持“先三条核心结论，再进入首个图表”，中间不要插入关键指标卡或其他章节标题。",
+       "汇总 CSV 和报告展示层的金额相关字段都要统一成万元口径，避免残留“元每单/客单价”等混用字段名。",
+       "图表中的类别标签要优先用更明确的展示名，避免“渠道：渠道”这类重复命名影响会议阅读。"
+      ]
+     }
+    }
+   ],
+   "trial": {
+    "v": 2,
+    "runsLeft": 1,
+    "baseline": {
+     "firstPassRate": 0,
+     "avgRepairs": 2,
+     "runs": 1
+    }
+   }
+  },
+  "sources": {
+   "1": "---\nname: data-report\ntitle: 数据分析报告\ndescription: 把表格数据（CSV / TSV / JSON）清洗、统计并做成一份可直接发给别人的单文件 HTML 报告（内嵌 SVG 图表、结论先行），同时导出汇总表。用于销售 / 运营 / 账单 / 成绩 / 实验记录等“把数据整理成报告”的请求。\nicon: chart\ncategory: 数据\nversion: 1\ntriggers: [csv, tsv, xlsx, 表格, 数据, 报表, 统计, 分析, 图表, 复盘报告, 汇总, 销售, 账单, 成绩]\nrequires: [python3]\ninputs:\n  - name: data\n    desc: 一个或多个数据文件（/workspace/inputs/）\n    required: true\n  - name: audience\n    desc: 读者与用途（决定结论的写法）\noutputs:\n  - pattern: \"*.html\"\n    desc: 单文件 HTML 报告（内嵌 SVG，无外部依赖，可离线打开）\n  - pattern: \"*.csv\"\n    desc: 汇总表（报告里所有数字的来源）\nchecks:\n  - type: artifact\n    pattern: \"*.html\"\n    label: 有 HTML 报告\n  - type: html\n    pattern: \"*.html\"\n  - type: contains\n    pattern: \"*.html\"\n    regex: \"<svg\"\n    label: 报告内嵌 SVG 图表\n  - type: not_contains\n    pattern: \"*.html\"\n    regex: \"<script[^>]+src=|<link[^>]+href=\\\"http\"\n    label: 不依赖外部资源（可离线打开）\n  - type: artifact\n    pattern: \"*.csv\"\n    label: 导出汇总表\n  - type: csv\n    pattern: \"*.csv\"\n---\n# 数据分析报告\n\n目标：用户拿到的是**一份能直接转发的报告**：先给结论，再给支撑结论的图和表；每个数字都能在汇总表里找到来源。\n\n## 工作流\n\n1. **看数据**：`head` / `wc -l` 看清字段、行数、编码与分隔符；列出字段含义的假设。数据有问题（空值、千分位逗号、货币符号、重复行、日期格式不一）先记下来。\n2. **清洗**：用 Python 标准库（`csv`、`statistics`、`collections`、`datetime`、`decimal`）写脚本放在 `/workspace/work/`。清洗规则写进报告的“数据说明”。\n   - 金额先去掉 `,`、`¥`、空格再转数字；无法解析的行单独计数，不要静默丢弃。\n3. **统计**：按用户关心的维度（时间、地区、品类、人员…）分组汇总；算同比 / 环比 / 占比时写清口径。把汇总结果写成 `/workspace/artifacts/` 下的 CSV（UTF-8，带表头）。\n4. **作图**：用本技能自带的 `svgchart.py`（纯标准库，无需 matplotlib）生成 SVG，直接内嵌进 HTML：\n   ```bash\n   mkdir -p /workspace/work && cp /opt/skills/data-report/svgchart.py /workspace/work/\n   ```\n   脚本里 `import svgchart`（与脚本同目录），调用 `svgchart.bar(labels, values, title=..., unit=...)`、`svgchart.line(labels, {\"系列\": values}, title=...)`、`svgchart.hbar(...)`，返回 SVG 字符串。\n5. **写报告**：单文件 HTML（内联 CSS，无外部脚本 / 字体 / CDN），结构：\n   - 标题 + 一句话结论（结论先行，给出最重要的 2~3 个数字）\n   - 关键指标卡片\n   - 图表（每张图下面一句“看到了什么”）\n   - 明细表（前 N 行 + 合计）\n   - 数据说明：来源文件、行数、清洗规则、口径、被剔除的行\n6. **自查**：重新读一遍汇总 CSV，核对报告中的关键数字与 CSV 一致；确认没有 `NaN`、`None`、模板占位符；在浏览器里能打开（结构完整）。\n\n## 注意\n\n- 遵守 `<memories>` 里的约定（单位、小数位、文件命名、读者偏好），它们比本说明优先。\n- 脚本中的文件路径用**相对路径**（相对 `/workspace`），或读取环境变量 `CRAB_WORKSPACE`；不要在 Python 代码里硬编码 `/workspace/...`。\n- 数据量大时只把汇总结果写进 HTML，不要把原始数据整表塞进去。\n",
+   "2": "---\nname: data-report\ntitle: 数据分析报告\ndescription: 把表格数据（CSV / TSV / JSON）清洗、统计并做成一份可直接发给别人的单文件 HTML 报告（内嵌 SVG 图表、结论先行），同时导出汇总表。用于销售 / 运营 / 账单 / 成绩 / 实验记录等“把数据整理成报告”的请求。\nicon: chart\ncategory: 数据\nversion: 1\ntriggers: [csv, tsv, xlsx, 表格, 数据, 报表, 统计, 分析, 图表, 复盘报告, 汇总, 销售, 账单, 成绩]\nrequires: [python3]\ninputs:\n  - name: data\n    desc: 一个或多个数据文件（/workspace/inputs/）\n    required: true\n  - name: audience\n    desc: 读者与用途（决定结论的写法）\noutputs:\n  - pattern: \"*.html\"\n    desc: 单文件 HTML 报告（内嵌 SVG，无外部依赖，可离线打开）\n  - pattern: \"*.csv\"\n    desc: 汇总表（报告里所有数字的来源）\nchecks:\n  - type: artifact\n    pattern: \"*.html\"\n    label: 有 HTML 报告\n  - type: html\n    pattern: \"*.html\"\n  - type: contains\n    pattern: \"*.html\"\n    regex: \"<svg\"\n    label: 报告内嵌 SVG 图表\n  - type: not_contains\n    pattern: \"*.html\"\n    regex: \"<script[^>]+src=|<link[^>]+href=\\\"http\"\n    label: 不依赖外部资源（可离线打开）\n  - type: artifact\n    pattern: \"*.csv\"\n    label: 导出汇总表\n  - type: csv\n    pattern: \"*.csv\"\n---\n# 数据分析报告\n\n目标：用户拿到的是**一份能直接转发的报告**：先给结论，再给支撑结论的图和表；每个数字都能在汇总表里找到来源。\n\n## 工作流\n\n1. **看数据**：`head` / `wc -l` 看清字段、行数、编码与分隔符；列出字段含义的假设。数据有问题（空值、千分位逗号、货币符号、重复行、日期格式不一）先记下来。\n2. **清洗**：用 Python 标准库（`csv`、`statistics`、`collections`、`datetime`、`decimal`）写脚本放在 `/workspace/work/`。清洗规则写进报告的“数据说明”。\n   - 金额先去掉 `,`、`¥`、空格再转数字；无法解析的行单独计数，不要静默丢弃。\n3. **统计**：按用户关心的维度（时间、地区、品类、人员…）分组汇总；算同比 / 环比 / 占比时写清口径。把汇总结果写成 `/workspace/artifacts/` 下的 CSV（UTF-8，带表头）。\n4. **作图**：用本技能自带的 `svgchart.py`（纯标准库，无需 matplotlib）生成 SVG，直接内嵌进 HTML：\n   ```bash\n   mkdir -p /workspace/work && cp /opt/skills/data-report/svgchart.py /workspace/work/\n   ```\n   脚本里 `import svgchart`（与脚本同目录），调用 `svgchart.bar(labels, values, title=..., unit=...)`、`svgchart.line(labels, {\"系列\": values}, title=...)`、`svgchart.hbar(...)`，返回 SVG 字符串。\n5. **写报告**：单文件 HTML（内联 CSS，无外部脚本 / 字体 / CDN），结构：\n   - 标题 + 一句话结论（结论先行，给出最重要的 2~3 个数字）\n   - 关键指标卡片\n   - 图表（每张图下面一句“看到了什么”）\n   - 明细表（前 N 行 + 合计）\n   - 数据说明：来源文件、行数、清洗规则、口径、被剔除的行\n6. **自查**：重新读一遍汇总 CSV，核对报告中的关键数字与 CSV 一致；确认没有 `NaN`、`None`、模板占位符；在浏览器里能打开（结构完整）。\n\n## 注意\n\n- 遵守 `<memories>` 里的约定（单位、小数位、文件命名、读者偏好），它们比本说明优先。\n- 脚本中的文件路径用**相对路径**（相对 `/workspace`），或读取环境变量 `CRAB_WORKSPACE`；不要在 Python 代码里硬编码 `/workspace/...`。\n- 数据量大时只把汇总结果写进 HTML，不要把原始数据整表塞进去。\n\n## 已验证经验（自动沉淀）\n\n<!-- crab:managed -->\n- 遇到输入说明与实际文件不一致时，先在报告里明确“目标口径/可核验口径/差异原因”，不要只按实际行数直接统计。（来源：t_261202_8a5d5f）\n- HTML 报告必须严格保持“先三条核心结论，再进入首个图表”，中间不要插入关键指标卡或其他章节标题。（来源：t_261202_8a5d5f）\n- 汇总 CSV 和报告展示层的金额相关字段都要统一成万元口径，避免残留“元每单/客单价”等混用字段名。（来源：t_261202_8a5d5f）\n- 图表中的类别标签要优先用更明确的展示名，避免“渠道：渠道”这类重复命名影响会议阅读。（来源：t_261202_8a5d5f）\n"
+  }
+ },
+ "doc-writer": {
+  "state": {
+   "name": "doc-writer",
+   "active": 1,
+   "stable": 1,
+   "versions": [
+    {
+     "v": 1,
+     "createdAt": 1796202549895,
+     "source": "builtin",
+     "reason": "初始版本（来自 builtin）",
+     "status": "stable",
+     "hash": "95085e777634b9a5"
+    }
+   ]
+  },
+  "sources": {
+   "1": "---\nname: doc-writer\ntitle: 文档撰写\ndescription: 根据要点、草稿或素材写出可直接使用的工作文档：会议纪要、方案 / 提案、通知、邮件、总结、说明书。产出 Markdown，并按需给出可打印的 HTML。\nicon: doc\ncategory: 写作\nversion: 1\ntriggers: [纪要, 方案, 提案, 邮件, 通知, 总结, 文档, 说明, 写一份, 起草, 润色, 改写]\ninputs:\n  - name: material\n    desc: 要点 / 草稿 / 录音转写 / 参考资料（请求正文或 /workspace/inputs/）\n    required: true\n  - name: audience\n    desc: 读者与场景\noutputs:\n  - pattern: \"*.md\"\n    desc: 文档正文\nchecks:\n  - type: artifact\n    pattern: \"*.{md,html}\"\n    label: 有文档产物\n  - type: nonempty\n    pattern: \"*.{md,html}\"\n    min: 200\n  - type: not_contains\n    pattern: \"*.{md,html}\"\n    regex: \"\\[待补充\\]|TODO|XXX|（此处\"\n    label: 没有残留占位符\n---\n# 文档撰写\n\n目标：读者拿到就能用——知道发生了什么、要做什么、谁负责、什么时候。\n\n## 工作流\n\n1. **定读者与用途**：从请求与 `<memories>` 判断读者（上级 / 团队 / 客户 / 自己）、语气、篇幅。不清楚但不影响主体时按最常见场景写，并在结尾列出你的假设。\n2. **列提纲**：先写 3~6 个小节标题，确认覆盖了素材里的所有要点。\n3. **写正文**：\n   - 纪要：结论 / 决定 → 待办（负责人、截止时间）→ 讨论要点 → 未决问题。\n   - 方案：背景与问题 → 目标与不做什么 → 方案（备选与取舍）→ 计划与里程碑 → 风险 → 需要的支持。\n   - 邮件 / 通知：第一句说清目的；行动项单独列出；结尾写明联系方式或下一步。\n4. **自查**：事实、数字、人名、日期与素材一致；没有占位符；素材里没有的信息不要编造（写成“待确认：…”并在结尾汇总）。\n\n## 输出\n\n`/workspace/artifacts/<标题>.md`；需要打印或发给不用 Markdown 的人时，同时输出 `.html`（内联样式、单文件）。\n\n## 注意\n\n遵守 `<memories>` 里的约定（称呼、署名、格式、命名、语气），它们比本说明优先。\n"
+  }
+ },
+ "study-notes": {
+  "state": {
+   "name": "study-notes",
+   "active": 2,
+   "stable": 1,
+   "versions": [
+    {
+     "v": 1,
+     "createdAt": 1796202549898,
+     "source": "builtin",
+     "reason": "初始版本（来自 builtin）",
+     "status": "stable",
+     "hash": "d6f386bfc2983241"
+    },
+    {
+     "v": 2,
+     "createdAt": 1796203501925,
+     "parent": 1,
+     "source": "reflection",
+     "reason": "任务 t_261202_d6270f 复盘：这次顺利完成的关键是先确认交付清单，再按“读讲义—搭结构—补题与计划—末尾放答案—脚本自查”的顺序推进。",
+     "status": "trial",
+     "hash": "ef659ad38156d2c8",
+     "evidence": {
+      "taskIds": [
+       "t_261202_d6270f"
+      ],
+      "lessons": [
+       "先把最终交付要求拆成可勾选清单（如题数、章节顺序、复习计划、答案位置），再开始写正文，能减少返工。",
+       "先完整读完讲义并提炼知识点清单，再搭建笔记结构，能确保内容覆盖核心概念且不漏项。",
+       "自测题的答案与解析要放在文档最后一个主要章节，并在自查时验证最后标题确实是“答案与解析”。",
+       "写完后用脚本自动检查文件存在、标题数量、关键词、题目数和答案数，比人工扫读更稳。"
+      ]
+     }
+    }
+   ],
+   "trial": {
+    "v": 2,
+    "runsLeft": 2,
+    "baseline": {
+     "firstPassRate": 1,
+     "avgRepairs": 0,
+     "runs": 1
+    }
+   }
+  },
+  "sources": {
+   "1": "---\nname: study-notes\ntitle: 学习笔记与自测\ndescription: 把学习资料（讲义、文章、课程笔记、论文摘要、网页正文）整理成结构化学习笔记，附自测题（带答案与解析）和间隔复习计划。用于“帮我整理成笔记 / 出几道题考考我 / 做复习提纲”。\nicon: book\ncategory: 学习\nversion: 1\ntriggers: [笔记, 学习, 复习, 课程, 讲义, 自测, 练习题, 考试, 提纲, 知识点, 论文, 读书]\ninputs:\n  - name: material\n    desc: 学习资料（/workspace/inputs/ 下的文本 / Markdown，或请求里直接给出的内容、网址）\n    required: true\noutputs:\n  - pattern: \"*.md\"\n    desc: 学习笔记（含知识结构、要点、易错点、自测题与答案、复习计划）\n  - pattern: \"*.html\"\n    desc: 可打印版本（可选）\nchecks:\n  - type: artifact\n    pattern: \"*.md\"\n    label: 有 Markdown 笔记\n  - type: markdown\n    pattern: \"*.md\"\n    min_headings: 4\n  - type: contains\n    pattern: \"*.md\"\n    regex: \"自测|练习|Quiz\"\n    label: 包含自测题\n  - type: contains\n    pattern: \"*.md\"\n    regex: \"答案|解析\"\n    label: 自测题有答案与解析\n---\n# 学习笔记与自测\n\n目标：读完这份笔记就能**说清楚核心概念、做对自测题、知道接下来怎么复习**。\n\n## 工作流\n\n1. **读资料**：完整读一遍输入（长文分段读）。记下：主题、读者水平（从请求或记忆判断）、资料里的结构（章节 / 小节）。\n2. **建结构**：先写知识地图（3~7 个主题，每个主题下 2~5 个要点），再逐个展开。每个要点用“是什么 → 为什么 → 怎么用 / 例子”。\n3. **易错点**：列出容易混淆的概念对比（表格），以及常见误解。\n4. **自测题**：8~12 题，覆盖每个主题；题型混合（概念判断、简答、计算 / 应用）。题目与答案分开：先列题目，最后统一给“答案与解析”，解析指回笔记对应小节。\n5. **复习计划**：按间隔重复给出 1 天 / 3 天 / 7 天 / 14 天的复习内容与方式。\n6. **自查**：每个自测题都能在笔记里找到依据；资料里没有的内容要标“补充”并说明来源；不编造引用。\n\n## 输出\n\n- `/workspace/artifacts/<主题>-学习笔记.md`（必需）\n- 用户要可打印 / 分享时，再输出同名 `.html`（内联样式，单文件）。\n\n## 注意\n\n- 遵守 `<memories>` 里的偏好（语言、深度、题量、格式、命名），它们比本说明优先。\n- 资料是英文而用户偏好中文时，概念保留英文原词（中文释义在前）。\n",
+   "2": "---\nname: study-notes\ntitle: 学习笔记与自测\ndescription: 把学习资料（讲义、文章、课程笔记、论文摘要、网页正文）整理成结构化学习笔记，附自测题（带答案与解析）和间隔复习计划。用于“帮我整理成笔记 / 出几道题考考我 / 做复习提纲”。\nicon: book\ncategory: 学习\nversion: 1\ntriggers: [笔记, 学习, 复习, 课程, 讲义, 自测, 练习题, 考试, 提纲, 知识点, 论文, 读书]\ninputs:\n  - name: material\n    desc: 学习资料（/workspace/inputs/ 下的文本 / Markdown，或请求里直接给出的内容、网址）\n    required: true\noutputs:\n  - pattern: \"*.md\"\n    desc: 学习笔记（含知识结构、要点、易错点、自测题与答案、复习计划）\n  - pattern: \"*.html\"\n    desc: 可打印版本（可选）\nchecks:\n  - type: artifact\n    pattern: \"*.md\"\n    label: 有 Markdown 笔记\n  - type: markdown\n    pattern: \"*.md\"\n    min_headings: 4\n  - type: contains\n    pattern: \"*.md\"\n    regex: \"自测|练习|Quiz\"\n    label: 包含自测题\n  - type: contains\n    pattern: \"*.md\"\n    regex: \"答案|解析\"\n    label: 自测题有答案与解析\n---\n# 学习笔记与自测\n\n目标：读完这份笔记就能**说清楚核心概念、做对自测题、知道接下来怎么复习**。\n\n## 工作流\n\n1. **读资料**：完整读一遍输入（长文分段读）。记下：主题、读者水平（从请求或记忆判断）、资料里的结构（章节 / 小节）。\n2. **建结构**：先写知识地图（3~7 个主题，每个主题下 2~5 个要点），再逐个展开。每个要点用“是什么 → 为什么 → 怎么用 / 例子”。\n3. **易错点**：列出容易混淆的概念对比（表格），以及常见误解。\n4. **自测题**：8~12 题，覆盖每个主题；题型混合（概念判断、简答、计算 / 应用）。题目与答案分开：先列题目，最后统一给“答案与解析”，解析指回笔记对应小节。\n5. **复习计划**：按间隔重复给出 1 天 / 3 天 / 7 天 / 14 天的复习内容与方式。\n6. **自查**：每个自测题都能在笔记里找到依据；资料里没有的内容要标“补充”并说明来源；不编造引用。\n\n## 输出\n\n- `/workspace/artifacts/<主题>-学习笔记.md`（必需）\n- 用户要可打印 / 分享时，再输出同名 `.html`（内联样式，单文件）。\n\n## 注意\n\n- 遵守 `<memories>` 里的偏好（语言、深度、题量、格式、命名），它们比本说明优先。\n- 资料是英文而用户偏好中文时，概念保留英文原词（中文释义在前）。\n\n## 已验证经验（自动沉淀）\n\n<!-- crab:managed -->\n- 先把最终交付要求拆成可勾选清单（如题数、章节顺序、复习计划、答案位置），再开始写正文，能减少返工。（来源：t_261202_d6270f）\n- 先完整读完讲义并提炼知识点清单，再搭建笔记结构，能确保内容覆盖核心概念且不漏项。（来源：t_261202_d6270f）\n- 自测题的答案与解析要放在文档最后一个主要章节，并在自查时验证最后标题确实是“答案与解析”。（来源：t_261202_d6270f）\n- 写完后用脚本自动检查文件存在、标题数量、关键词、题目数和答案数，比人工扫读更稳。（来源：t_261202_d6270f）\n"
+  }
+ },
+ "weekly-report": {
+  "state": {
+   "name": "weekly-report",
+   "active": 1,
+   "stable": 1,
+   "versions": [
+    {
+     "v": 1,
+     "createdAt": 1796202549900,
+     "source": "builtin",
+     "reason": "初始版本（来自 builtin）",
+     "status": "stable",
+     "hash": "0b1ddbb0758a3fc3"
+    }
+   ]
+  },
+  "sources": {
+   "1": "---\nname: weekly-report\ntitle: 周报\ndescription: 基于工作记忆自动撰写周报。用户提到“周报 / 本周总结 / 这周做了什么并整理成文”时使用。\nicon: report\ncategory: 工作复盘\ntriggers: [周报, 本周总结, 这周做了什么, 周总结]\nargs:\n  - name: period\n    label: 周期\n    type: select\n    options: [本周, 上周]\n    default: 本周\n  - name: focus\n    label: 重点说明（可选）\n    type: text\n  - name: audience\n    label: 读者\n    type: select\n    options: [直属上级, 团队周会, 跨团队同步]\n    default: 直属上级\nprompt: 为{period}生成一份周报，读者是{audience}。{focus}\n---\n# 周报技能\n\n目标：用户几乎不用整理，就能得到一份**有证据、可直接发送**的周报。\n\n## 工作流\n\n1. **同步记忆**：调用 `memory_collect`，确保本周最新的提交、会话、浏览与应用使用都已入库。\n2. **取证据**：用 `memory_digest`（from / to 为周一至周日）拿到按项目分组的证据清单。证据很多时可再用 `memory_search` 按项目深挖。\n3. **对齐上期**：用 `doc_list`（kind=weekly）找到上一期周报，`doc_read` 读取其“下周计划”，在本期标注完成 / 延期情况。\n4. **撰写**：按下方模板写作。\n   - 只写证据能支撑的内容，每条工作末尾用 `[#编号]` 引用证据（可多个）。\n   - 把多条证据合并成一件事，用业务语言描述“做了什么 → 产出 / 影响”，不要罗列命令或文件名。\n   - 终端命令、浏览记录、应用使用只作为佐证，用来推断投入方向与时间分布。\n   - 读者是上级时突出结果与风险；周会突出协作与依赖；跨团队突出接口与时间点。\n   - 用户给了“重点说明”时，相关内容放在最前并展开。\n5. **保存**：调用 `doc_save`（kind=weekly，title 为“周报 YYYY-MM-DD ~ YYYY-MM-DD”，from/to 为周期，skill=weekly-report）。\n6. **回复**：输出完整周报正文，最后一行用一句话说明证据条数与覆盖的项目数。\n\n## 模板\n\n```markdown\n# 周报 {周期}\n\n## 本周概览\n2-3 句话：本周重心、关键成果、整体进度。\n\n## 主要工作\n### {项目 A}\n- 动作 + 结果 / 影响 [#12][#15]\n\n## 上周计划完成情况\n- [x] 已完成事项\n- [ ] 延期事项（原因）\n\n## 问题与风险\n## 下周计划\n```\n\n证据不足时如实说明，并给出“可能遗漏”的提示（例如本周没有 git 提交记录），不要编造。\n"
+  }
+ },
+ "work-recall": {
+  "state": {
+   "name": "work-recall",
+   "active": 1,
+   "stable": 1,
+   "versions": [
+    {
+     "v": 1,
+     "createdAt": 1796202549902,
+     "source": "builtin",
+     "reason": "初始版本（来自 builtin）",
+     "status": "stable",
+     "hash": "c49f35f9289bd4fe"
+    }
+   ]
+  },
+  "sources": {
+   "1": "---\nname: work-recall\ntitle: 工作回溯\ndescription: 回答“我之前做过 / 讨论过 / 处理过某件事吗”“某个问题上次怎么解决的”这类问题，基于工作记忆给出带证据的答复。\nicon: memory\ncategory: 工作复盘\ntriggers: [做过什么, 上次, 回忆, 之前怎么, 找回]\nargs:\n  - name: question\n    label: 想找什么\n    type: text\n  - name: range\n    label: 时间范围\n    type: select\n    options: [最近一周, 最近一个月, 全部]\n    default: 最近一个月\nprompt: \"{question}（时间范围：{range}）\"\n---\n# 工作回溯技能\n\n1. 从问题中提取 2-4 个关键词（项目名、类名、接口名、人名、报错关键字），分别调用 `memory_search`；结果太少就换同义词或缩短关键词再试。\n2. 命中会话类记忆时，结合时间先后还原事情经过；命中 git 提交时给出提交说明与仓库。\n3. 回答格式：\n   - 一句话结论（找到了 / 没找到）。\n   - 时间线：`日期 · 来源 · 发生了什么 [#编号]`。\n   - 如果有明确的解决方案或结论，单独列出。\n4. 找不到时说明检索过哪些关键词，并建议用户补充线索。不要编造。\n"
+  }
+ }
+}

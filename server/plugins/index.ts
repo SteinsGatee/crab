@@ -16,6 +16,7 @@ import { mcpPlugin } from '../tools/mcp.ts';
 import { agentPlugin } from './agent.ts';
 import { corePlugin } from './core.ts';
 import { workPlugin } from '../work/index.ts';
+import { taskPlugin } from '../task/index.ts';
 
 export function builtinPlugins(projectDir: string, opts: { mcp?: boolean } = {}): Plugin[] {
   return [
@@ -27,6 +28,7 @@ export function builtinPlugins(projectDir: string, opts: { mcp?: boolean } = {})
     skillsPlugin,
     evalPlugin,
     workPlugin,
+    taskPlugin,
     ...(opts.mcp === false ? [] : [mcpPlugin]),
   ];
 }

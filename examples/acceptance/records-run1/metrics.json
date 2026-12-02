@@ -1,0 +1,231 @@
+{
+  "overall": {
+    "tasks": 4,
+    "successRate": 0.75,
+    "firstPassRate": 0.25,
+    "avgRepairs": 1.25,
+    "avgToolErrors": 1,
+    "avgInterventions": 0.5,
+    "repeatCorrections": 0,
+    "avgDurationMs": 403500.5,
+    "avgMemoriesUsed": 1.75
+  },
+  "earlier": {
+    "tasks": 2,
+    "successRate": 1,
+    "firstPassRate": 0,
+    "avgRepairs": 1.5,
+    "avgToolErrors": 2,
+    "avgInterventions": 1,
+    "repeatCorrections": 0,
+    "avgDurationMs": 596058,
+    "avgMemoriesUsed": 1.5
+  },
+  "later": {
+    "tasks": 2,
+    "successRate": 0.5,
+    "firstPassRate": 0.5,
+    "avgRepairs": 1,
+    "avgToolErrors": 0,
+    "avgInterventions": 0,
+    "repeatCorrections": 0,
+    "avgDurationMs": 210943,
+    "avgMemoriesUsed": 2
+  },
+  "series": [
+    {
+      "i": 1,
+      "id": "t_261202_7c2886",
+      "title": "Q4销售复盘报告",
+      "skill": "data-report",
+      "version": 1,
+      "ok": true,
+      "firstPass": false,
+      "repairs": 2,
+      "toolErrors": 3,
+      "interventions": 1,
+      "durationMs": 860772,
+      "memories": 3,
+      "createdAt": 1796198614113
+    },
+    {
+      "i": 2,
+      "id": "t_261202_46a972",
+      "title": "假设检验笔记",
+      "skill": "study-notes",
+      "version": 1,
+      "ok": true,
+      "firstPass": false,
+      "repairs": 1,
+      "toolErrors": 1,
+      "interventions": 1,
+      "durationMs": 331344,
+      "memories": 0,
+      "createdAt": 1796199484074
+    },
+    {
+      "i": 3,
+      "id": "t_261202_dffe57",
+      "title": "渠道销售复盘",
+      "skill": "data-report",
+      "version": 2,
+      "ok": false,
+      "firstPass": false,
+      "repairs": 2,
+      "toolErrors": 0,
+      "interventions": 0,
+      "durationMs": 405196,
+      "memories": 3,
+      "createdAt": 1796199817406
+    },
+    {
+      "i": 4,
+      "id": "t_261202_8950bc",
+      "title": "万元折万美元",
+      "skill": null,
+      "version": null,
+      "ok": true,
+      "firstPass": true,
+      "repairs": 0,
+      "toolErrors": 0,
+      "interventions": 0,
+      "durationMs": 16690,
+      "memories": 1,
+      "createdAt": 1796200224415
+    }
+  ],
+  "bySkill": [
+    {
+      "skill": "data-report",
+      "tasks": 2,
+      "successRate": 0.5,
+      "firstPassRate": 0,
+      "avgRepairs": 2,
+      "avgToolErrors": 1.5,
+      "avgInterventions": 0.5,
+      "repeatCorrections": 0,
+      "avgDurationMs": 632984,
+      "avgMemoriesUsed": 3
+    },
+    {
+      "skill": "study-notes",
+      "tasks": 1,
+      "successRate": 1,
+      "firstPassRate": 0,
+      "avgRepairs": 1,
+      "avgToolErrors": 1,
+      "avgInterventions": 1,
+      "repeatCorrections": 0,
+      "avgDurationMs": 331344,
+      "avgMemoriesUsed": 0
+    },
+    {
+      "skill": "（通用）",
+      "tasks": 1,
+      "successRate": 1,
+      "firstPassRate": 1,
+      "avgRepairs": 0,
+      "avgToolErrors": 0,
+      "avgInterventions": 0,
+      "repeatCorrections": 0,
+      "avgDurationMs": 16690,
+      "avgMemoriesUsed": 1
+    }
+  ],
+  "memory": {
+    "active": 5,
+    "pending": 2,
+    "superseded": 0,
+    "deleted": 0,
+    "byKind": {
+      "convention": 5
+    },
+    "repeats": 0
+  },
+  "learned": [
+    {
+      "taskId": "t_261202_7c2886",
+      "title": "Q4销售复盘报告",
+      "at": 1796199490339,
+      "facts": [
+        {
+          "id": 6,
+          "action": "pending",
+          "content": "生成报告时要严格保证正文最前面就是三条核心结论，标题和说明都放在其后再开始放图表。",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "action": "pending",
+          "content": "在数据说明里明确输入行数差异、空金额剔除的订单号和统计口径，避免验收时因口径不一致返工。",
+          "status": "pending"
+        }
+      ],
+      "summary": "本次主要返工点集中在日期解析、占位符自查规则和报告结构口径，后两轮修正后通过自查，但正文结构与口径说明仍是最容易被验收卡住的地方。",
+      "skill": {
+        "name": "data-report",
+        "version": 2,
+        "decision": "trial",
+        "reason": "生成 v2 进入试用（2 条经验）；接下来 2 次任务不差于基线才转正"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "name": "daily-report",
+      "title": "日报",
+      "active": 1,
+      "stable": 1,
+      "trial": null,
+      "versions": 1
+    },
+    {
+      "name": "data-report",
+      "title": "数据分析报告",
+      "active": 2,
+      "stable": 1,
+      "trial": {
+        "v": 2,
+        "runsLeft": 2,
+        "baseline": {
+          "firstPassRate": 0,
+          "avgRepairs": 2,
+          "runs": 1
+        }
+      },
+      "versions": 2
+    },
+    {
+      "name": "doc-writer",
+      "title": "文档撰写",
+      "active": 1,
+      "stable": 1,
+      "trial": null,
+      "versions": 1
+    },
+    {
+      "name": "study-notes",
+      "title": "学习笔记与自测",
+      "active": 1,
+      "stable": 1,
+      "trial": null,
+      "versions": 1
+    },
+    {
+      "name": "weekly-report",
+      "title": "周报",
+      "active": 1,
+      "stable": 1,
+      "trial": null,
+      "versions": 1
+    },
+    {
+      "name": "work-recall",
+      "title": "工作回溯",
+      "active": 1,
+      "stable": 1,
+      "trial": null,
+      "versions": 1
+    }
+  ]
+}
